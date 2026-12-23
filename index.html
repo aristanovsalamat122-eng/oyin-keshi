@@ -800,6 +800,28 @@ document.addEventListener('visibilitychange', function () { if (!document.hidden
   else home();
 })();
 </script>
+<div id="okInst" style="display:none;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:9999;background:#1d2350;border:1px solid #5b6cff;border-radius:16px;padding:12px 14px;box-shadow:0 8px 30px rgba(0,0,0,.5);color:#fff;font:14px/1.35 system-ui,sans-serif;align-items:center;gap:12px"><img src="icon-192.png" style="width:44px;height:44px;border-radius:10px;flex:none"><div id="okInstT" style="flex:1"></div><button id="okInstB" style="display:none;background:#5b6cff;color:#fff;border:0;border-radius:10px;padding:10px 14px;font-weight:700;font-size:14px"></button><button id="okInstX" style="background:none;border:0;color:#aab;font-size:22px;padding:0 4px">×</button></div>
+<script>(function(){
+var box=document.getElementById('okInst'),T=document.getElementById('okInstT'),B=document.getElementById('okInstB');
+function kk(){try{return (localStorage.getItem('ok_lang')||'').indexOf('kk')>=0}catch(e){return false}}
+function hid(){try{return localStorage.getItem('ok_inst_x')==='1'}catch(e){return false}}
+var standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone;
+if(standalone)return;
+var ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+var dp=null;
+function inRoom(){return window.S&&S.code}
+function show(){if(hid()||inRoom())return;box.style.display='flex';}
+setInterval(function(){if(inRoom())box.style.display='none';},1000);
+document.getElementById('okInstX').onclick=function(){box.style.display='none';try{localStorage.setItem('ok_inst_x','1')}catch(e){}};
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;
+ T.innerHTML=kk()?'<b>Ойын кеші</b> белгішесін телефонға қою':'<b>Ойын кеші</b> — иконка на телефон';
+ B.textContent=kk()?'Орнату':'Установить';B.style.display='block';show();});
+B.onclick=function(){if(!dp)return;dp.prompt();dp.userChoice.then(function(){dp=null;box.style.display='none';});};
+window.addEventListener('appinstalled',function(){box.style.display='none';});
+if(ios&&!/CriOS|FxiOS|EdgiOS/.test(ua)){setTimeout(function(){
+ T.innerHTML=kk()?'Белгіше қою: төмендегі <b>Бөлісу ⬆️</b> → <b>«Басты экранға»</b>':'Иконка на экран: нажмите <b>Поделиться ⬆️</b> внизу → <b>«На экран Домой»</b>';show();},1500);}
+else if(ios){setTimeout(function(){T.innerHTML=kk()?'Белгіше қою үшін сілтемені <b>Safari</b>-де ашыңыз':'Чтобы поставить иконку, откройте ссылку в <b>Safari</b>';show();},1500);}
+})();</script>
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});</script>
 </body>
 </html>
