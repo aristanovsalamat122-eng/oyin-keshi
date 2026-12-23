@@ -77,7 +77,7 @@ function apiCreate(name, lang, av) {
   });
 }
 
-function apiJoin(code, name, pid, av) {
+function apiJoin(code, name, pid, av, pass) {
   code = String(code || '').replace(/\D/g, '');
   return withLock_(function () {
     var r = load_(code);
@@ -85,6 +85,7 @@ function apiJoin(code, name, pid, av) {
     var p = pid ? pl_(r, pid) : null;
     if (name && nameTaken_(r, cleanName_(name), pid)) return { err: 'nametaken' };
     if (p) { if (name) p.name = cleanName_(name); if (av) p.av = cleanAv_(av); p.left = false; save_(r); seen_(code, p.id); return { code: code, pid: p.id }; }
+    if (r.pass && String(pass || '').trim() !== r.pass) return { err: pass ? 'badpass' : 'needpass' };
     if (r.open === false) return { err: 'closed' };
     if (r.players.length >= MAX_PLAYERS) return { err: 'full' };
     var id = uid_(), used = r.players.map(function (x) { return x.color; }), col = COLORS.filter(function (c) { return used.indexOf(c) < 0; })[0] || COLORS[r.players.length % COLORS.length];
@@ -100,16 +101,16 @@ function cleanName_(n) { n = String(n || '').replace(/[<>]/g, '').trim().slice(0
 /* Список открытых комнат — чтобы несколько компаний играли параллельно и находили свою комнату. */
 function indexRoom_(r) {
   var raw = C_().get('rooms'), idx = raw ? JSON.parse(raw) : {}, t = now_(), o = pl_(r, r.owner);
-  var e = { n: o ? o.name : '?', a: o ? o.av : '', c: r.players.filter(function (p) { return !p.left; }).length, g: r.game, ph: r.phase, open: r.open !== false, t: t };
+  var e = { n: o ? o.name : '?', a: o ? o.av : '', c: r.players.filter(function (p) { return !p.left; }).length, g: r.game, ph: r.phase, open: r.open !== false, lk: !!r.pass, t: t };
   var old = idx[r.code];
-  if (old && old.n === e.n && old.c === e.c && old.g === e.g && old.ph === e.ph && old.open === e.open && t - old.t < 240000) return;
+  if (old && old.n === e.n && old.c === e.c && old.g === e.g && old.ph === e.ph && old.open === e.open && old.lk === e.lk && t - old.t < 240000) return;
   idx[r.code] = e;
   for (var k in idx) if (t - idx[k].t > 3 * 3600000) delete idx[k];
   C_().put('rooms', JSON.stringify(idx), TTL);
 }
 function apiRooms() {
   var raw = C_().get('rooms'), idx = raw ? JSON.parse(raw) : {}, t = now_(), out = [];
-  for (var k in idx) { var e = idx[k]; if (e.open && e.c > 0 && t - e.t < 20 * 60000 && C_().get(rk_(k))) out.push({ code: k, n: e.n, a: e.a, c: e.c, g: e.g, ph: e.ph }); }
+  for (var k in idx) { var e = idx[k]; if (e.open && e.c > 0 && t - e.t < 20 * 60000 && C_().get(rk_(k))) out.push({ code: k, n: e.n, a: e.a, c: e.c, g: e.g, ph: e.ph, lk: !!e.lk }); }
   return out.sort(function (a, b) { return b.c - a.c; }).slice(0, 20);
 }
 
@@ -213,6 +214,7 @@ function act_(r, me, type, data) {
   if (type === 'av') { me.av = cleanAv_(data.av); return true; }
   if (type === 'ready' && (r.phase === 'lobby' || r.phase === 'over')) { me.ready = !me.ready; return true; }
   if (type === 'host' && isOwner && pl_(r, data.id)) { r.owner = data.id; return true; }
+  if (type === 'pass' && isOwner) { r.pass = String(data.pass || '').replace(/[<>]/g, '').trim().slice(0, 12); return true; }
   if (type === 'open' && isOwner) { r.open = !(r.open !== false); return true; }
   if (type === 'evreset' && isOwner) { r.ev = {}; r.evN = 0; r.evLog = []; return true; }
   if (type === 'leave') {
@@ -259,7 +261,7 @@ function tick_(r, force) {
 function view_(r, pid) {
   var seen = seenMap_(r), t = now_();
   var v = {
-    v: r.v, code: r.code, me: pid, owner: r.owner, lang: r.lang, phase: r.phase, game: r.game, opts: r.opts, open: r.open !== false,
+    v: r.v, code: r.code, me: pid, owner: r.owner, locked: !!r.pass, pass: pid === r.owner ? (r.pass || '') : undefined, lang: r.lang, phase: r.phase, game: r.game, opts: r.opts, open: r.open !== false,
     players: r.players.filter(function (p) { return !p.left; }).map(function (p) { return { id: p.id, name: p.name, color: p.color, av: p.av || '', score: p.score || 0, away: t - (seen[p.id] || 0) > AWAY_MS, mic: !!p.mic, mute: !!p.mute, ready: !!p.ready, late: !!p.late }; }),
     ev: Object.keys(r.ev || {}).map(function (id) { var e = r.ev[id]; return { id: id, n: e.n, a: e.a, s: e.s, w: e.w }; }).sort(function (a, b) { return b.s - a.s; }), evN: r.evN || 0, evLog: (r.evLog || []).slice(-8),
   };
@@ -651,7 +653,7 @@ function qMoves_(st, i) {
   });
   return res;
 }
-function qGoal_(st, s, x, y) { var n = st.n; return s.goal === 'N' ? y === 0 : s.goal === 'S' ? y === n - 1 : s.goal === 'W' ? x === 0 : x === n - 1; }
+function qGoal_(st, s, x, y) { var n = st.n; if (s.goal === 'C') return x === (n - 1) / 2 && y === (n - 1) / 2; return s.goal === 'N' ? y === 0 : s.goal === 'S' ? y === n - 1 : s.goal === 'W' ? x === 0 : x === n - 1; }
 function qDist_(st, i, ws) {
   ws = ws || qWset_(st); var s = st.seats[i], n = st.n, d = {}, q = [[s.x, s.y]]; d[s.x + ',' + s.y] = 0;
   for (var h = 0; h < q.length; h++) {
@@ -683,13 +685,13 @@ function mazeStart_(r, ids) {
   var rd = ids.filter(function (id) { var p = pl_(r, id); return id !== r.owner && p && p.ready; });
   var rest = ids.filter(function (id) { return own.indexOf(id) < 0 && rd.indexOf(id) < 0; });
   var play = own.concat(rd, rest).slice(0, 4), k = play.length;
-  var POS = { S: [m, n - 1, 'N'], W: [0, m, 'E'], N: [m, 0, 'S'], E: [n - 1, m, 'W'] };
+  var POS = { S: [m, n - 1, 'N'], W: [0, m, 'E'], N: [m, 0, 'S'], E: [n - 1, m, 'W'] }, ctr = o.goal === 'center';
   var sides = k === 2 ? ['S', 'N'] : k === 3 ? ['S', 'W', 'N'] : ['S', 'W', 'N', 'E'];
   var auto = Math.round((k === 2 ? 10 : k === 3 ? 7 : 5) * (n === 7 ? 0.7 : n === 11 ? 1.4 : 1));
   var wn = o.walls === 'auto' || o.walls == null ? auto : clamp_(o.walls, 0, 20, auto);
   r.players.forEach(function (p) { p.late = play.indexOf(p.id) < 0; p.score = 0; });
   r.game = 'maze'; r.phase = 'play';
-  r.g = { n: n, seats: play.map(function (id, i) { var s = POS[sides[i]]; return { id: id, side: sides[i], x: s[0], y: s[1], goal: s[2], w: wn }; }),
+  r.g = { n: n, seats: play.map(function (id, i) { var s = POS[sides[i]]; return { id: id, side: sides[i], x: s[0], y: s[1], goal: ctr ? 'C' : s[2], w: wn }; }),
     walls: [], turn: 0, tT: clamp_(o.tTurn, 0, 300, 0), mc: 0, last: null, winner: null, miss: {} };
   mazeArm_(r);
 }
