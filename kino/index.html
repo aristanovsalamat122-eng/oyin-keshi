@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кино вместе</title>
+<meta name="description" content="Смотрим фильмы с друзьями и разговариваем голосом">
+<meta property="og:title" content="Кино вместе"><meta property="og:description" content="Тебя зовут смотреть фильм вместе"><meta property="og:image" content="https://aristanovsalamat122-eng.github.io/oyin-keshi/kino/icon-512.png">
+<meta name="theme-color" content="#3b1218">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Кино">
+<link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><link rel="manifest" href="manifest.json">
+<base target="_top">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Unbounded:wght@600&display=swap">
+<style>
+:root{--hall:#3b1218;--low:#28090e;--card:#4a1a21;--line:#74353d;--a:#ff8a5c;--t:#fbeee0;--m:#dcb6ae;--ink:#2a0b10;--ss:26px}
+[data-theme=blue]{--hall:#10243f;--low:#09172b;--card:#183455;--line:#35587f;--a:#7cc4ff;--m:#aec4dc;--ink:#09172b}
+[data-theme=green]{--hall:#0f3029;--low:#08201b;--card:#17443a;--line:#357063;--a:#7fe0b0;--m:#abcec3;--ink:#08201b}
+[data-theme=gray]{--hall:#262626;--low:#181818;--card:#343434;--line:#5a5a5a;--a:#f2d16b;--m:#c4c4c4;--ink:#181818}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--hall);color:var(--t);font:16px/1.45 "Golos Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;transition:background 1.6s}
+body.dark{background:color-mix(in srgb,var(--hall) 22%,#060505)}
+button,input,select{font:inherit;color:inherit}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--card);border:0;border-radius:10px;padding:9px 14px;min-height:42px;cursor:pointer}
+button:hover{background:var(--line)}
+button.main{background:var(--t);color:var(--ink);font-weight:600}button.main:hover{background:#fff}
+button.bare{background:none;padding:8px;min-width:42px}button.bare:hover{background:rgba(255,255,255,.12)}
+:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+input[type=text],select{background:var(--low);border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-height:42px;width:100%;min-width:0}
+input::placeholder{color:var(--m)}
+input[type=range]{accent-color:var(--a);min-width:0}input[type=checkbox]{width:20px;height:20px;accent-color:var(--a);flex:none;margin:0}
+:disabled{opacity:.55;cursor:default}
+h1,.disp{font-family:Unbounded,"Golos Text",system-ui,sans-serif;font-weight:600}
+h2{font-size:16px;margin:0}.dim{color:var(--m);font-size:14px;margin:0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+/* вход: билет */
+#login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+#login form{width:100%;max-width:400px;background:var(--t);color:var(--ink);border-radius:14px;-webkit-mask:radial-gradient(circle 13px at 0 104px,#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 13px at 100% 104px,#0000 98%,#000) 100% 0/51% 100% no-repeat;mask:radial-gradient(circle 13px at 0 104px,#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 13px at 100% 104px,#0000 98%,#000) 100% 0/51% 100% no-repeat}
+#login h1{margin:0;font-size:26px;line-height:1.2;height:104px;display:flex;align-items:center;padding:0 28px;border-bottom:2px dashed color-mix(in srgb,var(--ink) 35%,transparent)}
+#login div{padding:24px 28px 28px;display:grid;gap:12px}
+#login input{background:#fff;border-color:color-mix(in srgb,var(--ink) 45%,transparent);color:var(--ink)}#login input::placeholder{color:#75615f}
+#login p{margin:0;font-size:15px}#login .main{background:var(--ink);color:var(--t)}
+/* зал */
+#app{height:100vh;height:100dvh;display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) 340px;gap:12px;padding:12px 16px 16px}
+#app.solo{grid-template-columns:minmax(0,1fr)}#app.solo aside{display:none}
+header{grid-column:1/-1;display:flex;align-items:center;gap:10px}
+#who{min-width:0;flex:1}#rname{font-size:18px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#status{font-size:13px;color:var(--m)}
+#people{display:flex}#people .av{margin-left:-6px}
+.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:600;color:#1c1010;position:relative;flex:none;box-shadow:0 0 0 2px var(--hall);padding:0;min-height:0}
+.av.talk{box-shadow:0 0 0 3px var(--a)}
+#micb.on{background:var(--a);color:var(--ink);font-weight:600}
+main{min-width:0;min-height:0;display:flex;flex-direction:column;gap:12px}
+#player{flex:1;min-height:0;display:flex;flex-direction:column;background:#000;border-radius:14px;overflow:hidden}
+#stage{position:relative;flex:1;min-height:0;background:#000}
+#stage video,#stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#cover{position:absolute;inset:0;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;text-align:center;padding:16px;background:var(--low);overflow-wrap:anywhere;font-size:18px}
+#ctl{display:flex;gap:2px;align-items:center;padding:4px 8px;background:var(--low);flex-wrap:wrap}
+#seek{flex:1 1 100%;height:22px;margin:0 6px}
+#time{font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap;margin:0 6px;flex:1}#vol{width:90px}
+#player:fullscreen{border-radius:0}#player:fullscreen #ctl{position:absolute;left:0;right:0;bottom:0;z-index:6;background:rgba(0,0,0,.72);transition:opacity .3s}
+#player.idle:fullscreen{cursor:none}#player.idle:fullscreen #ctl{opacity:0}
+#act{justify-content:space-between}#rx{display:flex;gap:2px}#rx button{font-size:22px;background:none;padding:4px 8px;min-width:42px}#rx button:hover{background:var(--card)}
+#subs{position:absolute;left:4%;right:4%;bottom:6%;text-align:center;white-space:pre-line;pointer-events:none;font-size:var(--ss);line-height:1.3;font-weight:600;z-index:3}
+:fullscreen #subs{bottom:13%}
+#subs span{background:rgba(0,0,0,.7);padding:2px 10px;border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+#fly{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:4}
+#fly span{position:absolute;bottom:4%;font-size:44px;text-align:center;animation:up 3s ease-out forwards}
+#fly small{display:block;font-size:12px;color:#fff;background:rgba(0,0,0,.6);border-radius:4px;padding:0 6px}
+@keyframes up{0%{transform:translateY(0);opacity:0}10%,70%{opacity:1}100%{transform:translateY(-260px);opacity:0}}
+@keyframes fade{0%,70%{opacity:1}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){#fly span{animation:fade 3s forwards}body{transition:none}}
+#toast{position:absolute;left:12px;top:12px;max-width:60%;z-index:4;pointer-events:none;background:rgba(0,0,0,.72);border-radius:10px;padding:6px 12px;overflow-wrap:anywhere}
+#over{position:absolute;inset:0;z-index:5;background:color-mix(in srgb,var(--low) 94%,transparent);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:14px}
+#over .big{font-size:120px;line-height:1;color:var(--a)}#over .row{justify-content:center}
+/* панель */
+aside{background:color-mix(in srgb,var(--low) 80%,var(--hall));border-radius:14px;padding:10px;display:flex;flex-direction:column;min-height:0}
+#tabs{display:flex;gap:2px;margin-bottom:10px}#tabs button{flex:1;padding:6px 2px;font-size:14px;background:none;color:var(--m);border-radius:8px}
+#tabs button[aria-selected=true]{background:var(--card);color:var(--t)}#tabs button.new::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--a);margin-left:-3px}
+.pane{flex:1;min-height:0;display:flex;flex-direction:column}.pane.sc{overflow-y:auto;gap:10px;padding:2px}.f{display:grid;gap:8px}
+#log{flex:1;overflow-y:auto;margin-bottom:10px;padding:0 4px}#log div{margin-bottom:10px;overflow-wrap:anywhere}#log b{display:block;font-size:13px;color:var(--a)}#log .sys{color:var(--m);font-size:14px}
+#say{display:flex;gap:8px}
+.it{background:var(--low);border-radius:10px;padding:10px 12px;font-size:15px;overflow-wrap:anywhere}.it .row{margin-top:8px}.it button{min-height:36px;padding:4px 11px;font-size:14px}.it .row button.on{background:var(--a);color:var(--ink)}
+.pr{display:flex;align-items:center;gap:10px}.pr>div:last-child{min-width:0}.vl{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:14px;color:var(--m)}.vl input{flex:1}
+.opt{position:relative;display:block;width:100%;text-align:left;margin-top:6px;overflow:hidden}.opt i{position:absolute;inset:0 auto 0 0;background:var(--line)}.opt span{position:relative}.opt.on{outline:2px solid var(--a);outline-offset:-2px}
+/* окна */
+dialog{background:var(--hall);color:var(--t);border:1px solid var(--line);border-radius:16px;padding:0;width:min(560px,calc(100vw - 24px));max-height:min(720px,calc(100dvh - 24px))}
+dialog::backdrop{background:rgba(0,0,0,.65)}dialog[open]{display:flex;flex-direction:column}
+.dh{display:flex;align-items:center;justify-content:space-between;padding:14px 12px 10px 20px;gap:10px}.dh h2{font-size:19px}.db{padding:4px 20px 22px;overflow-y:auto;display:grid;gap:12px}
+.src{display:flex;align-items:center;gap:14px;width:100%;text-align:left;justify-content:flex-start;padding:12px 16px}.src small{display:block;color:var(--m);font-size:14px}
+.seg{display:flex;gap:4px;background:var(--low);border-radius:10px;padding:4px;margin:0 20px 10px}.seg button{flex:1;background:none;min-height:38px;padding:4px}.seg button[aria-selected=true]{background:var(--card)}
+.set{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:42px}.set select,.set input[type=text]{width:210px;flex:none}.set input[type=range]{width:160px}
+.sec{border-top:1px solid var(--line);padding-top:14px;margin-top:4px}
+#note{position:fixed;inset:auto auto 24px 50%;transform:translateX(-50%);margin:0;border:0;background:var(--t);color:var(--ink);border-radius:10px;padding:10px 16px;width:max-content;max-width:min(460px,calc(100vw - 24px));overflow-wrap:anywhere}
+#end{position:fixed;inset:0;z-index:20;background:var(--hall);display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;padding:24px;font-size:20px}
+@media(max-width:860px){
+#app,#app.solo{height:auto;min-height:100dvh;display:flex;flex-direction:column;padding:8px 10px 12px}main{display:contents}
+#player{flex:none;position:sticky;top:0;z-index:7}#stage{aspect-ratio:16/9;flex:none}#player:is(:fullscreen,.full) #stage{flex:1;aspect-ratio:auto}#app #player.full{position:fixed;inset:0;z-index:15;border-radius:0;padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#app aside,#app.solo aside{display:flex;flex:1;min-height:340px;height:340px}#side{display:none}header{flex-wrap:wrap}#inv span,#micb span{display:none}#act{gap:8px}#rx button{min-width:0;padding:4px 7px}#ctl>svg{display:none}#vol{width:58px}#ctl .bare{min-width:38px;padding:7px}
+.set select,.set input[type=text]{width:46%}.set input[type=range]{width:110px}}
+@media(orientation:landscape){#player.full #ctl{flex-wrap:nowrap}#player.full #seek{order:1;flex:1 1 0}#player.full #time{flex:none}#player.full #vol,#player.full #fs{order:2}}
+</style>
+</head>
+<body>
+<svg style="display:none"><defs>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M11 6l-7 6 7 6zM20 6l-7 6 7 6z"/></symbol><symbol id="i-fwd" viewBox="0 0 24 24"><path d="M13 6l7 6-7 6zM4 6l7 6-7 6z"/></symbol>
+<symbol id="i-vol" viewBox="0 0 24 24"><path d="M4 9.5v5h4l5 4v-13l-5 4zM16.5 9a4 4 0 010 6M19 6.5a8 8 0 010 11"/></symbol><symbol id="i-fs" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><path d="M9 6a3 3 0 016 0v5a3 3 0 01-6 0zM5.5 11a6.5 6.5 0 0013 0M12 17.5V21"/></symbol><symbol id="i-moff" viewBox="0 0 24 24"><path d="M9 6a3 3 0 016 0v5a3 3 0 01-6 0zM5.5 11a6.5 6.5 0 0013 0M12 17.5V21M4 3l16 18"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 005.700 0l3-3a4 4 0 00-5.700-5.700l-1 1M14 10a4 4 0 00-5.700 0l-3 3a4 4 0 005.700 5.700l1-1"/></symbol><symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+<symbol id="i-film" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 5v14M16 5v14M4 12h16"/></symbol><symbol id="i-cast" viewBox="0 0 24 24"><path d="M4 8V5h16v14h-6M4 12a7 7 0 017 7M4 16a3 3 0 013 3"/></symbol><symbol id="i-cc" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM7 15h5M15 15h2M7 11h2M12 11h5"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-side" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM15 5v14"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M5 12h13M12 5l7 7-7 7"/></symbol>
+</defs></svg>
+
+<div id="login"><form id="lf"><h1>Кино вместе</h1><div>
+  <p id="hello">Тебя позвали в комнату. Как тебя зовут?</p>
+  <input type="text" id="name" maxlength="24" placeholder="Твоё имя" aria-label="Твоё имя" autocomplete="nickname" required>
+  <button class="main">Войти в зал</button></div></form></div>
+
+<div id="app" hidden>
+  <header><div id="who"><div id="rname" class="disp">Кино вместе</div><div id="status" aria-live="polite">Подключаюсь…</div></div>
+    <div id="people"></div>
+    <button id="micb" aria-pressed="false"></button>
+    <button id="inv" class="main" aria-label="Пригласить"><svg><use href="#i-link"/></svg><span>Пригласить</span></button>
+    <button id="gear" class="bare" aria-label="Настройки" title="Настройки"><svg><use href="#i-gear"/></svg></button></header>
+  <main>
+    <div id="player">
+      <div id="stage"><video id="v" playsinline hidden></video><div id="yt"></div><div id="subs"></div><div id="fly"></div><div id="toast" hidden></div><div id="over" hidden></div>
+        <div id="cover"><span id="ct">Зал свободен. Что смотрим?</span><button id="cb" class="main" hidden></button></div></div>
+      <div id="ctl"><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Перемотка">
+        <button id="play" class="bare" aria-label="Играть"></button><button id="back" class="bare" aria-label="Назад 10 секунд" title="Назад 10 секунд"><svg><use href="#i-back"/></svg></button><button id="fwd" class="bare" aria-label="Вперёд 10 секунд" title="Вперёд 10 секунд"><svg><use href="#i-fwd"/></svg></button>
+        <span id="time">0:00 / 0:00</span><svg aria-hidden="true"><use href="#i-vol"/></svg><input type="range" id="vol" min="0" max="100" value="80" aria-label="Громкость фильма">
+        <button id="side" class="bare" aria-label="Скрыть или показать чат" title="Скрыть или показать чат"><svg><use href="#i-side"/></svg></button><button id="fs" class="bare" aria-label="Весь экран" title="Весь экран"><svg><use href="#i-fs"/></svg></button></div>
+    </div>
+    <div id="act" class="row"><div class="row"><button id="choose" class="main"><svg><use href="#i-film"/></svg>Выбрать фильм</button><button id="rdy">Все готовы?</button></div><div id="rx"></div></div>
+  </main>
+  <aside>
+    <div id="tabs" role="tablist"><button role="tab" data-t="chat" aria-selected="true">Чат</button><button role="tab" data-t="queue" aria-selected="false">Очередь</button><button role="tab" data-t="poll" aria-selected="false">Опрос</button><button role="tab" data-t="ppl" aria-selected="false">Люди</button></div>
+    <div class="pane" id="t-chat"><div id="log" aria-live="polite"></div><form id="say"><input type="text" id="msg" maxlength="500" placeholder="Сообщение" aria-label="Сообщение" autocomplete="off"><button aria-label="Отправить"><svg><use href="#i-send"/></svg></button></form></div>
+    <div class="pane sc" id="t-queue" hidden><form class="f" id="qf"><input type="text" id="qi" maxlength="1000" placeholder="Ссылка или название" aria-label="Ссылка или название фильма"><button>Предложить фильм</button></form><div id="ql" class="f"></div></div>
+    <div class="pane sc" id="t-poll" hidden><div id="pl"></div><form class="f" id="pf"><input type="text" id="pq" maxlength="150" placeholder="Вопрос" aria-label="Вопрос">
+      <input type="text" class="po" maxlength="80" placeholder="Вариант 1" aria-label="Вариант 1"><input type="text" class="po" maxlength="80" placeholder="Вариант 2" aria-label="Вариант 2"><input type="text" class="po" maxlength="80" placeholder="Вариант 3 (можно пусто)" aria-label="Вариант 3"><input type="text" class="po" maxlength="80" placeholder="Вариант 4 (можно пусто)" aria-label="Вариант 4"><button class="main">Начать опрос</button></form></div>
+    <div class="pane sc" id="t-ppl" hidden><div id="pp" class="f"></div></div>
+  </aside>
+</div>
+
+<dialog id="dsrc" aria-labelledby="dsh"><div class="dh"><h2 id="dsh">Выбрать фильм</h2><button class="bare x" aria-label="Закрыть"><svg><use href="#i-x"/></svg></button></div><div class="db">
+  <form id="src" class="row" style="flex-wrap:nowrap"><input type="text" id="url" placeholder="Ссылка на фильм" aria-label="Ссылка на фильм"><button class="main">Включить</button></form>
+  <p class="dim">YouTube, archive.org или прямая ссылка на видеофайл</p>
+  <button class="src" id="cbn"><svg><use href="#i-cast"/></svg><span>Показать всем мой файл<small>Друзьям ничего скачивать не нужно</small></span></button>
+  <button class="src" id="sb"><svg><use href="#i-cc"/></svg><span><span id="sbn">Добавить субтитры</span><small>Файл .srt или .vtt, увидят все</small></span></button>
+  <input type="file" id="file" accept="video/*,.mkv" hidden><input type="file" id="sfile" accept=".srt,.vtt" hidden></div></dialog>
+
+<dialog id="dset" aria-labelledby="dth"><div class="dh"><h2 id="dth">Настройки</h2><button class="bare x" aria-label="Закрыть"><svg><use href="#i-x"/></svg></button></div>
+  <div class="seg" role="tablist"><button role="tab" id="sg-room" aria-selected="true">Комната</button><button role="tab" id="sg-me" aria-selected="false">Для меня</button></div>
+  <div class="db" id="s-room"><p class="dim" id="lh"></p>
+    <label class="set">Название<input type="text" id="r-name" maxlength="40" placeholder="Кино вместе"></label>
+    <label class="set">Цвет зала<select id="r-theme"><option value="red">Бордовый</option><option value="blue">Синий</option><option value="green">Зелёный</option><option value="gray">Графитовый</option></select></label>
+    <h2 class="sec">Кому что можно</h2>
+    <label class="set">Пауза и перемотка<select id="r-ctl" class="perm"><option value="all">Всем</option><option value="mods">Мне и помощникам</option></select></label>
+    <p class="dim">Фильм включаешь ты и помощники. Гости предлагают в очереди.</p>
+    <label class="set">Писать в чат<select id="r-chat" class="perm"><option value="all">Всем</option><option value="mods">Мне и помощникам</option></select></label>
+    <label class="set">Говорить в микрофон<select id="r-mic" class="perm"><option value="all">Всем</option><option value="mods">Мне и помощникам</option></select></label>
+    <h2 class="sec">Вход</h2>
+    <label class="set">Пароль<input type="text" id="r-pass" maxlength="30" placeholder="Без пароля" autocomplete="off"></label>
+    <label class="set">Сколько человек<select id="r-max"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option selected>8</option></select></label>
+    <h2 class="sec">Показ</h2>
+    <label class="set">Скорость фильма<select id="r-rate"><option value="0.75">0.75</option><option value="1" selected>Обычная</option><option value="1.25">1.25</option><option value="1.5">1.5</option><option value="2">2</option></select></label>
+    <label class="set">Включать следующий из очереди<input type="checkbox" id="r-auto"></label>
+    <div class="row sec" id="own"><button id="r-clear">Очистить очередь</button><button id="r-unban">Вернуть исключённых</button><button id="r-new">Новая комната</button></div></div>
+  <div class="db" id="s-me" hidden><h2>Голос</h2>
+    <label class="set">Микрофон<select id="mdev"><option value="">По умолчанию</option></select></label>
+    <label class="set">Говорить, пока держу клавишу V<input type="checkbox" data-s="ptt"></label>
+    <label class="set">Убирать шум<input type="checkbox" data-s="ns"></label><label class="set">Убирать эхо<input type="checkbox" data-s="ec"></label>
+    <label class="set">Громкость друзей<input type="range" min="0" max="100" data-s="voice"></label>
+    <label class="set">Фильм тише, когда говорят<input type="checkbox" data-s="duck"></label><label class="set">Сколько громкости оставить<input type="range" min="5" max="90" data-s="duckTo"></label>
+    <h2 class="sec">Субтитры</h2><label class="set">Показывать<input type="checkbox" data-s="subs"></label><label class="set">Размер<input type="range" min="14" max="56" data-s="ss"></label>
+    <label class="set"><span>Сдвиг <span id="offv"></span></span><input type="range" min="-10" max="10" step="0.5" data-s="off"></label>
+    <h2 class="sec">Экран</h2><label class="set">Гасить свет во время фильма<input type="checkbox" data-s="dim"></label><label class="set">Реакции поверх фильма<input type="checkbox" data-s="rx"></label><label class="set">Сообщения поверх фильма<input type="checkbox" data-s="toast"></label><label class="set">Звук нового сообщения<input type="checkbox" data-s="ding"></label>
+    <h2 class="sec">Моя трансляция</h2><label class="set">Качество<select data-s="q"><option value="480">480p</option><option value="720">720p</option><option value="1080">1080p</option></select></label>
+    <p class="dim">Клавиши: пробел для паузы, стрелки на 10 секунд, F весь экран, M микрофон.</p></div></dialog>
+
+<dialog id="dpass" aria-labelledby="dph"><form id="passf" class="db" style="padding-top:20px"><h2 id="dph">Комната с паролем</h2><input type="text" id="pass" maxlength="30" placeholder="Пароль от владельца" aria-label="Пароль" autocomplete="off"><button class="main">Войти</button></form></dialog>
+<div id="note" popover="manual" role="status"></div><div id="end" hidden></div>
+<div id="aud"></div>
+
+<script>
+var BASE = location.origin+location.pathname.replace(/index\.html$/,'');
+var ROOM = (new URLSearchParams(location.search).get('room')||'').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,24), FRESH = ROOM.length<8;
+if(FRESH) ROOM = Array.from(crypto.getRandomValues(new Uint8Array(6)),function(b){return ('0'+b.toString(16)).slice(-2)}).join('');
+</script>
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script>
+(function(){
+var PEER_OPTS = {};
+var MAX = 8;
+// своя комната закреплена за этим браузером: ссылка не меняется, владелец остаётся владельцем
+function mem(k,x){ try{ if(x===undefined) return localStorage.getItem(k); if(x===null) localStorage.removeItem(k); else localStorage.setItem(k,x) }catch(e){} return null }
+if(FRESH){ var mine=mem('kino-my'); if(mine) ROOM=mine; else mem('kino-my',ROOM) }
+var OWN = FRESH||mem('kino-my')===ROOM, LINK = BASE+'?room='+ROOM;
+var HOSTID = 'kino-vmeste-' + ROOM;
+var $ = function(i){return document.getElementById(i)};
+var me = '', gen = 0, peer, isHost = false, conn = null, guests = {}, calls = {}, roster = [], lastSeen = 0;
+// st — общее состояние фильма, at — локальный момент, которому соответствует st.t
+var st = {kind:'', id:'', name:'', size:0, playing:false, t:0}, at = performance.now();
+var ac, out, outStream, micStream = null, micOn = false;
+
+var UID = mem('kino-uid-'+ROOM)||Math.random().toString(36).slice(2,12); mem('kino-uid-'+ROOM,UID);
+var room = {owner:'',mods:[],ban:[],name:'',theme:'red',perm:{ctl:'all',chat:'all',mic:'all'},pass:'',max:8,auto:true,q:[],poll:null,ready:null}, subs = {name:'',text:''}, cues = [], applied2=false, seen=false, waiting=false, pv={};
+var RX = ['😂','😱','😍','😢','👏','🔥'];
+var S = {ptt:false,ns:true,ec:true,voice:100,duck:true,duckTo:30,subs:true,ss:26,off:0,wide:false,dim:true,rx:true,toast:true,ding:false,q:'720'};
+try{ var saved=JSON.parse(localStorage.getItem('kino-set')||'{}'); Object.keys(S).forEach(function(k){ if(typeof saved[k]===typeof S[k]) S[k]=saved[k] }) }catch(e){}
+function el(t,c,x,f){ var e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; if(f) e.onclick=f; return e }
+function rnd(){ return Math.random().toString(36).slice(2,10) }
+
+function icon(n){ var s=document.createElementNS('http://www.w3.org/2000/svg','svg'),u=document.createElementNS('http://www.w3.org/2000/svg','use'); u.setAttribute('href','#i-'+n); s.appendChild(u); return s }
+var noteT; function note(x,chat){ if(chat) log('',x); var n=$('note'); n.textContent=x; try{ if(n.matches(':popover-open')) n.hidePopover(); n.showPopover() }catch(e){ if(!chat) log('',x) } clearTimeout(noteT); noteT=setTimeout(function(){ try{n.hidePopover()}catch(e){} },4500) }
+function ended(x){ gen++; teardown(); unload(); $('end').textContent=x; $('end').hidden=false }
+function boss(uid){ return uid===room.owner||room.mods.indexOf(uid)>=0 }
+function allowed(uid,k){ if(k==='src') return boss(uid); return room.perm[k]==='all'||boss(uid)||!roster.some(function(p){return boss(p.uid)}) }
+function avatar(p){ var a=el('div','av',(p.name[0]||'?').toUpperCase()),h=0; for(var i=0;i<p.uid.length;i++) h=(h*31+p.uid.charCodeAt(i))%360; a.style.background='hsl('+h+' 70% 76%)'; a.dataset.id=p.id; a.title=p.name; return a }
+
+/* ---------- чат и список ---------- */
+function log(from, text){
+  var d = document.createElement('div');
+  if(from){var b=document.createElement('b');b.textContent=from;d.appendChild(b)} else d.className='sys';
+  d.appendChild(document.createTextNode(text)); $('log').appendChild(d);
+  while($('log').children.length>300) $('log').firstChild.remove();
+  $('log').scrollTop = 1e9;
+}
+function status(s){ $('status').textContent = s }
+function drawPeople(){
+  $('people').textContent=''; $('pp').textContent='';
+  roster.forEach(function(p){
+    $('people').appendChild(avatar(p));
+    var c=el('div','it'), h=el('div','pr'), i=el('div'), self=p.uid===UID, role=p.uid===room.owner?'владелец, ':room.mods.indexOf(p.uid)>=0?'помощник, ':'';
+    h.appendChild(avatar(p)); i.appendChild(el('div','',p.name+(self?' (ты)':''))); i.appendChild(el('div','dim',role+(p.mic?'микрофон включён':'без микрофона'))); h.appendChild(i); c.appendChild(h);
+    if(!self){ var v0=el('input'); v0.type='range'; v0.min=0; v0.max=100; v0.value=pv[p.uid]==null?100:pv[p.uid]; v0.setAttribute('aria-label','Громкость: '+p.name); v0.title='Громкость для тебя'; v0.oninput=function(){ pv[p.uid]=+v0.value; voices() }; var vl=el('label','vl','Громкость'); vl.appendChild(v0); c.appendChild(vl) }
+    var w=el('div','row');
+    if(UID===room.owner&&!self) w.appendChild(el('button',role?'on':'',role?'Убрать из помощников':'Сделать помощником',function(){ send({type:'mod',uid:p.uid,on:!role}) }));
+    if(boss(UID)&&!self&&p.uid!==room.owner){
+      if(p.mic) w.appendChild(el('button','','Заглушить',function(){ send({type:'mute',uid:p.uid}) }));
+      var k=el('button','','Исключить',function(){ if(k.dataset.s) send({type:'kick',uid:p.uid}); else { k.dataset.s=1; k.textContent='Точно исключить?' } }); w.appendChild(k);
+    }
+    if(w.children.length) c.appendChild(w); $('pp').appendChild(c);
+  });
+  status(roster.length<2?'Ты один в зале':'В зале: '+roster.length);
+}
+function voices(){ Object.keys(calls).forEach(function(i){ var p=roster.filter(function(x){return x.id===i})[0], k=p&&pv[p.uid]; if(calls[i].el) calls[i].el.volume=S.voice/100*(k==null?1:k/100) }) }
+
+/* ---------- голос ---------- */
+function initAudio(){
+  ac = new (window.AudioContext||window.webkitAudioContext)();
+  ac.resume();
+  out = ac.createMediaStreamDestination(); outStream = out.stream; // тишина, пока микрофон выключен
+}
+function meter(stream,id){
+  try{var a=ac.createAnalyser();a.fftSize=2048;ac.createMediaStreamSource(stream).connect(a);return {a:a,b:new Uint8Array(a.fftSize),id:id}}catch(e){return null}
+}
+var micMeter=null, talkAt=0, duck=1;
+setInterval(function(){
+  if(!peer) return;
+  var loud=false, ms=Object.keys(calls).map(function(k){return calls[k].m});
+  if(micMeter){micMeter.id=peer.id;ms.push(micMeter)}
+  ms.forEach(function(m){ if(!m) return;
+    m.a.getByteTimeDomainData(m.b);var x=0;for(var i=0;i<m.b.length;i++)x=Math.max(x,Math.abs(m.b[i]-128));
+    document.querySelectorAll('.av').forEach(function(e){ if(e.dataset.id===m.id) e.classList.toggle('talk',x>8) });
+    if(x>8&&m!==micMeter) loud=true;
+  });
+  if(loud) talkAt=Date.now();
+  var goal=S.duck&&Date.now()-talkAt<1200?S.duckTo/100:1;
+  if(duck!==goal){ duck=goal<duck?Math.max(goal,duck-.35):Math.min(goal,duck+.12); setVol() }
+},100);
+function gate(){ if(micStream) micStream.getTracks().forEach(function(t){ t.enabled=!S.ptt||pttDown }) }
+var pttDown=false, micSrc=null;
+function closeMic(){ if(micSrc) micSrc.disconnect(); if(micStream) micStream.getTracks().forEach(function(t){t.stop()}); micSrc=null; micStream=null; micMeter=null; micOn=false }
+async function openMic(){
+  try{
+    var c={echoCancellation:S.ec,noiseSuppression:S.ns,autoGainControl:true}; if($('mdev').value) c.deviceId={exact:$('mdev').value};
+    var ms=await navigator.mediaDevices.getUserMedia({audio:c}); closeMic(); micStream=ms;
+    ac.resume(); micSrc=ac.createMediaStreamSource(ms); micSrc.connect(out); micMeter=meter(ms,''); micOn=true; gate();
+    var cur=$('mdev').value, l=await navigator.mediaDevices.enumerateDevices(); $('mdev').textContent=''; $('mdev').add(new Option('По умолчанию',''));
+    l.forEach(function(d,i){ if(d.kind==='audioinput'&&d.deviceId&&d.deviceId!=='default') $('mdev').add(new Option(d.label||'Микрофон '+(i+1),d.deviceId)) }); $('mdev').value=cur;
+  }catch(e){
+    var ios=/iPhone|iPad/.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform));
+    note( e.name==='NotFoundError' ? 'Микрофон не найден.' : !navigator.mediaDevices ? 'Здесь микрофон не работает. Открой ссылку в Safari или Chrome.' : ios ? 'Микрофон запрещён. Обнови страницу и нажми «Разрешить». Не спросило? Настройки iPhone → Приложения → Safari → Микрофон → Спрашивать.' : 'Микрофон запрещён. Разреши его в настройках сайта (значок слева от адреса) и обнови страницу.');
+  }
+}
+function showMic(){
+  var mt=micOn?(S.ptt?'Держи V':'Микрофон включён'):'Включить микрофон'; $('micb').textContent=''; $('micb').appendChild(icon(micOn?'mic':'moff')); $('micb').appendChild(el('span','',mt)); $('micb').setAttribute('aria-label',mt);
+  $('micb').classList.toggle('on',micOn); $('micb').setAttribute('aria-pressed',micOn);
+}
+$('micb').onclick = async function(){ if(micOn) closeMic(); else { if(!allowed(UID,'mic')) return note('Владелец разрешил говорить только помощникам.'); await openMic() } showMic(); send({type:'mic',on:micOn}) };
+$('mdev').onchange = async function(){ if(micOn){ await openMic(); showMic() } };
+function dropCall(id,c){
+  if(!calls[id]||(c&&calls[id].c!==c)) return;
+  var o=calls[id]; delete calls[id]; if(o.el) o.el.remove(); try{o.c.close()}catch(e){}
+}
+function addCall(c){
+  var id=c.peer; dropCall(id); var o=calls[id]={c:c,at:Date.now()};
+  c.on('stream',function(s){
+    if(o.el) return;
+    o.el=document.createElement('audio'); o.el.autoplay=true; o.el.srcObject=s; voices(); $('aud').appendChild(o.el);
+    o.el.play().catch(function(){}); o.m=meter(s,id);
+  });
+  c.on('close',function(){dropCall(id,c)}); c.on('error',function(){dropCall(id,c)});
+}
+function syncCalls(){
+  var ids=roster.map(function(p){return p.id});
+  Object.keys(calls).forEach(function(id){
+    if(ids.indexOf(id)<0 || (!calls[id].el && Date.now()-calls[id].at>15000)) dropCall(id);
+  });
+  ids.forEach(function(id){ if(id!==peer.id && !calls[id] && peer.id>id){ var c=peer.call(id,outStream); if(c) addCall(c); } });
+}
+
+/* ---------- связь: первый в комнате ведёт её, при его уходе место занимает другой ---------- */
+function teardown(){
+  Object.keys(calls).forEach(function(k){dropCall(k)}); stopCasts(); inCast=null;
+  guests={};conn=null;isHost=false; if(peer){try{peer.destroy()}catch(e){}}
+}
+function rejoin(g){
+  if(g!==gen) return; gen++; teardown(); status('Переподключаюсь…');
+  setTimeout(tryHost, 800+Math.random()*2000);
+}
+function common(p,g){
+  p.on('call',function(c){ if(g!==gen) return c.close(); 
+    if(c.metadata&&c.metadata.cast){
+      c.on('stream',function(s){ inCast={peer:c.peer,s:s,c:c}; render() });
+      c.on('close',function(){ if(inCast&&inCast.c===c){ inCast=null; render() } });
+      return c.answer(undefined,{sdpTransform:hifi});
+    }
+    c.answer(outStream); addCall(c) });
+  p.on('disconnected',function(){ setTimeout(function(){ if(g===gen&&!p.destroyed&&p.disconnected) p.reconnect() },1500) });
+}
+function tryHost(){
+  var g=++gen, p=peer=new Peer(HOSTID,PEER_OPTS); common(p,g);
+  p.on('open',function(){
+    if(g!==gen||isHost) return; isHost=true;
+    if(OWN&&!room.owner) room.owner=UID;
+    roster=[{id:p.id,uid:UID,name:me,mic:micOn}]; got({type:'room',r:room}); render();
+  });
+  p.on('connection',function(c){
+    if(g!==gen) return;
+    c.on('data',function(d){ if(g===gen) hostGot(c,d) });
+    c.on('close',function(){ if(g===gen) leave(c.peer) });
+  });
+  p.on('error',function(e){
+    if(g!==gen) return;
+    if(e.type==='unavailable-id'&&!isHost){ gen++; p.destroy(); beGuest(); }
+    else if(e.type!=='peer-unavailable'&&e.type!=='webrtc') rejoin(g);
+  });
+}
+var myPass=mem('kino-pass-'+ROOM)||'';
+function beGuest(){ waiting=false;
+  var g=++gen, p=peer=new Peer(PEER_OPTS); common(p,g);
+  setTimeout(function(){ if(g===gen&&!(conn&&conn.open)) rejoin(g) },12000);
+  p.on('open',function(){
+    if(g!==gen||conn) return;
+    conn=p.connect(HOSTID,{reliable:true});
+    conn.on('open',function(){ lastSeen=Date.now(); conn.send({type:'hello',uid:UID,name:me,mic:micOn,own:!!OWN,pass:myPass||room.pass,keep:seen?{s:Object.assign({},st,{t:now()}),r:room,subs:subs}:null}) });
+    conn.on('data',function(d){ if(g===gen){ lastSeen=Date.now(); got(d) } });
+    conn.on('close',function(){ rejoin(g) });
+  });
+  p.on('error',function(e){ if(g===gen&&!(conn&&conn.open)) rejoin(g) });
+}
+function leave(id){
+  if(!guests[id]) return; var n=guests[id].name; try{guests[id].c.close()}catch(e){} delete guests[id];
+  roster=roster.filter(function(p){return p.id!==id}); all({type:'sys',text:n+' выходит'}); all({type:'roster',list:roster}); checkReady();
+}
+function all(m){ Object.keys(guests).forEach(function(k){ if(guests[k].c.open) guests[k].c.send(m) }); got(m) }
+function send(m){ if(isHost) handle({id:peer.id,name:me,uid:UID},m); else if(conn&&conn.open) conn.send(m); }
+function str(x,n){ return String(x==null?'':x).slice(0,n) }
+function hostGot(c,d){
+  if(!d||typeof d!=='object') return;
+  if(d.type==='hello'){
+    if(guests[c.peer]) return; var uid=str(d.uid,12); if(!uid) return;
+    if(uid===UID) return c.send({type:'dup'});
+    if(!seen&&d.keep&&d.keep.r&&d.keep.s&&Array.isArray(d.keep.r.q)&&d.keep.r.perm){ // мы только что вошли, а гость помнит комнату
+      seen=true; room=d.keep.r; st=d.keep.s; at=performance.now(); if(d.keep.subs&&d.keep.subs.text) got(Object.assign({},d.keep.subs,{type:'subs'})); got({type:'room',r:room}); render() }
+    if(room.ban.indexOf(uid)>=0) return c.send({type:'kicked'});
+    if(room.pass&&uid!==room.owner&&d.pass!==room.pass) return c.send({type:'pass',bad:!!d.pass});
+    Object.keys(guests).forEach(function(k){ if(guests[k].uid===uid){ guests[k].c.send({type:'dup'}); var old=guests[k].c; delete guests[k]; roster=roster.filter(function(p){return p.id!==k}); setTimeout(function(){ old.close() },500) } });
+    if(roster.length>=room.max&&uid!==room.owner) return c.send({type:'full'});
+    if(d.own&&!room.owner) room.owner=uid;
+    var n=str(d.name,24)||'Гость';
+    guests[c.peer]={c:c,uid:uid,name:n,seen:Date.now()}; roster.push({id:c.peer,uid:uid,name:n,mic:!!d.mic});
+    all({type:'sys',text:n+' в комнате'}); all({type:'roster',list:roster}); c.send(snap()); c.send({type:'room',r:room}); if(subs.text) c.send(Object.assign({type:'subs'},subs)); return;
+  }
+  var q=guests[c.peer]; if(!q) return; q.seen=Date.now(); handle({id:c.peer,name:q.name,uid:q.uid},d);
+}
+function snap(){ return {type:'state',s:Object.assign({},st,{t:now()})} }
+var PERM={ctl:'ctl',rate:'ctl','rdy+':'ctl',rdygo:'ctl',src:'src',qp:'src',subs:'src',chat:'chat'}, WHY={ctl:'Плеером управляют владелец и помощники.',src:'Фильм выбирают владелец и помощники.',chat:'Сейчас пишут только владелец и помощники.'};
+function tell(w,m){ if(w.id===peer.id) got(m); else if(guests[w.id]) guests[w.id].c.send(m) }
+function push(){ all({type:'room',r:room}) }
+function setSrc(who,d,play){
+  seen=true; st={kind:d.kind,id:str(d.id,11),url:str(d.url,1000),name:str(d.name,200),size:+d.size||0,playing:!!play,t:0,rate:1,owner:who.id,dur:0}; at=performance.now();
+  if(subs.text) all({type:'subs',name:'',text:''});
+  all(snap()); all({type:'sys',text:who.name+' ставит фильм'+(st.name?': '+st.name:'')});
+}
+function okSrc(d){ return d.kind==='yt'?/^[\w-]{11}$/.test(d.id):d.kind==='url'?/^https:\/\//i.test(d.url):d.kind==='cast' }
+function sorted(){ return room.q.slice().sort(function(a,b){ return b.v.length-a.v.length }) }
+function checkReady(){ if(isHost&&room.ready&&roster.every(function(p){return room.ready.indexOf(p.uid)>=0})) goCount() }
+function goCount(){
+  room.ready=null; push(); all({type:'count'});
+  setTimeout(function(){ if(isHost&&st.kind){ var d=dur(); st.t=d&&raw()>=d-.3?0:now(); st.playing=true; at=performance.now(); all(snap()) } },3000);
+}
+function handle(who,d){
+  if(!d||typeof d!=='object') return;
+  var pk=PERM[d.type]; if(pk&&!allowed(who.uid,pk)){ tell(who,{type:'note',text:WHY[pk]}); if(pk!=='chat') tell(who,snap()); return }
+  var own=who.uid===room.owner, lead=boss(who.uid), it=d.k&&room.q.filter(function(x){return x.k===d.k})[0], i, tg=d.uid&&roster.filter(function(p){return p.uid===d.uid})[0];
+  if(d.type==='react'){ if(RX.indexOf(d.e)>=0) all({type:'react',e:d.e,from:who.name}) }
+  else if(d.type==='q+'){ var x0=d.item||{}; if(room.q.length>=30||!(x0.kind==='idea'||(x0.kind!=='file'&&x0.kind!=='cast'&&okSrc(x0)))) return;
+    room.q.push({k:rnd(),kind:x0.kind,id:str(x0.id,11),url:str(x0.url,1000),name:str(x0.name,200)||'Без названия',by:who.uid,byName:who.name,v:[who.uid]}); push(); all({type:'sys',text:who.name+' предлагает: '+(str(x0.name,200)||'фильм')}) }
+  else if(d.type==='qv'){ if(!it) return; i=it.v.indexOf(who.uid); if(i<0) it.v.push(who.uid); else it.v.splice(i,1); push() }
+  else if(d.type==='q-'){ if(it&&(lead||it.by===who.uid)){ room.q=room.q.filter(function(x){return x!==it}); push() } }
+  else if(d.type==='qp'){ if(it&&it.kind!=='idea'){ room.q=room.q.filter(function(x){return x!==it}); push(); setSrc(who,it) } }
+  else if(d.type==='p+'){ var o=(Array.isArray(d.o)?d.o:[]).map(function(x){return str(x,80).trim()}).filter(Boolean).slice(0,4), qn=str(d.q,150).trim(); if(room.poll||!qn||o.length<2) return;
+    room.poll={q:qn,o:o,v:{},by:who.uid}; push(); all({type:'sys',text:who.name+' начинает опрос: '+qn}) }
+  else if(d.type==='pv'){ if(room.poll&&room.poll.o[d.i]!=null){ room.poll.v[who.uid]=+d.i; push() } }
+  else if(d.type==='px'){ var p=room.poll; if(!p||!(lead||p.by===who.uid)) return; room.poll=null; push();
+    all({type:'sys',text:'Итог опроса «'+p.q+'»: '+p.o.map(function(x,n){ return x+' ('+tally(p,n)+')' }).join(', ')}) }
+  else if(d.type==='rs'){ if(!own) return; var a=d.r||{}, pm=a.perm||{};
+    room.name=str(a.name,40).trim(); room.theme=['red','blue','green','gray'].indexOf(a.theme)<0?'red':a.theme; ['ctl','chat','mic'].forEach(function(k){ room.perm[k]=pm[k]==='mods'?'mods':'all' });
+    room.pass=str(a.pass,30).trim(); room.max=Math.min(MAX,Math.max(2,+a.max||MAX)); room.auto=!!a.auto; push() }
+  else if(d.type==='mod'){ if(!own||!tg||tg.uid===room.owner) return; room.mods=room.mods.filter(function(x){return x!==tg.uid}); if(d.on) room.mods.push(tg.uid); push(); all({type:'sys',text:tg.name+(d.on?' теперь помощник':' больше не помощник')}) }
+  else if(d.type==='mute'){ if(lead&&tg&&tg.uid!==room.owner) tell(tg,{type:'mute',by:who.name}) }
+  else if(d.type==='kick'){ if(!lead||!tg||tg.uid===room.owner||tg.uid===who.uid) return; room.ban.push(tg.uid); room.mods=room.mods.filter(function(x){return x!==tg.uid}); push();
+    if(tg.id===peer.id){ setTimeout(function(){ got({type:'kicked'}) },500); return } tell(tg,{type:'kicked'}); setTimeout(function(){ leave(tg.id) },400) }
+  else if(d.type==='unban'){ if(own){ room.ban=[]; push() } }
+  else if(d.type==='qx'){ if(own){ room.q=[]; push() } }
+  else if(d.type==='rdy+'){ if(!st.kind) return tell(who,{type:'note',text:'Сначала выбери фильм.'}); if(st.playing){ st.t=now(); st.playing=false; at=performance.now(); all(snap()) } room.ready=[who.uid]; push(); checkReady() }
+  else if(d.type==='rdy'){ if(room.ready&&room.ready.indexOf(who.uid)<0){ room.ready.push(who.uid); push(); checkReady() } }
+  else if(d.type==='rdygo'){ if(room.ready) goCount() }
+  else if(d.type==='rdyx'){ if(room.ready&&(lead||room.ready[0]===who.uid)){ room.ready=null; push() } }
+  else if(d.type==='rate'){ if(st.kind&&[.75,1,1.25,1.5,2].indexOf(d.r)>=0){ st.t=now(); at=performance.now(); st.rate=d.r; all(snap()) } }
+  else if(d.type==='subs'){ all({type:'subs',name:str(d.name,120),text:str(d.text,600000)}); all({type:'sys',text:who.name+(d.text?' добавляет субтитры: '+str(d.name,120):' убирает субтитры')}) }
+  else if(d.type==='chat'){ var x=str(d.text,500).trim(); if(x) all({type:'chat',from:who.name,text:x}) }
+  else if(d.type==='mic'){ roster.forEach(function(p){ if(p.id===who.id) p.mic=!!d.on }); all({type:'roster',list:roster}) }
+  else if(d.type==='ctl'){
+    if(!st.kind) return; var was=st.playing;
+    st.t=Math.max(0,+d.t||0); st.playing=!!d.playing; at=performance.now(); all(snap());
+    if(was!==st.playing) all({type:'sys',text:who.name+(st.playing?': играем':': пауза')});
+  }
+  else if(d.type==='own'){ if(lead&&st.kind==='cast'&&d.id===st.id&&st.owner!==who.id){ st.owner=who.id; all(snap()) } }
+  else if(d.type==='dur'){ if(st.kind==='cast'&&d.id===st.id){ st.dur=+d.dur||0; all(snap()) } }
+  else if(d.type==='src'){
+    if(okSrc(d)) setSrc(who,d);
+  }
+}
+function got(d){
+  if(!d) return;
+  if(d.type==='chat'){ log(d.from,d.text); if(tab!=='chat') mark('chat'); if(d.from!==me||roster.length<2) pop(d.from+': '+d.text) }
+  else if(d.type==='room'){ if(!isHost) room=d.r; if($('dpass').open) $('dpass').close(); waiting=false;
+    if(room.owner===UID&&!applied2){ applied2=true; var sv; try{ sv=JSON.parse(mem('kino-room')) }catch(e){} if(sv) send({type:'rs',r:sv}) }
+    if(micOn&&!allowed(UID,'mic')){ closeMic(); showMic(); send({type:'mic',on:false}); note('Владелец разрешил говорить только помощникам.') }
+    renderRoom(); drawPeople() }
+  else if(d.type==='react') fly(d.e,d.from);
+  else if(d.type==='count') count(3);
+  else if(d.type==='subs'){ subs={name:d.name,text:d.text}; cues=parseSubs(d.text); $('sbn').textContent=subs.text?'Убрать субтитры':'Добавить субтитры' }
+  else if(d.type==='sys') log('',d.text);
+  else if(d.type==='note') note(d.text,1);
+  else if(d.type==='mute'){ if(micOn){ $('micb').click(); note(d.by+' выключает твой микрофон. Включи снова, когда будет можно.') } }
+  else if(d.type==='kicked') ended('Тебя исключили из этой комнаты.');
+  else if(d.type==='dup') ended('Комната уже открыта в другой вкладке.');
+  else if(d.type==='pass'){ waiting=true; status('Нужен пароль'); if(!$('dpass').open) $('dpass').showModal(); if(d.bad) note('Пароль не подошёл.') }
+  else if(d.type==='roster'){ roster=d.list; drawPeople(); syncCalls(); syncCast(); render() }
+  else if(d.type==='state'){ if(!isHost){ seen=true; st=d.s; at=performance.now() } render() }
+  else if(d.type==='full'){ ended('В зале нет свободных мест.') }
+}
+var lostN=0;
+setInterval(function(){
+  syncCast();
+  if(st.kind==='cast'&&st.playing&&!haveFile()&&peer&&peer.open){ // источник пропал: не даём фильму идти без картинки
+    if(st.owner===peer.id) send({type:'ctl',playing:false,t:now()});
+    else if(isHost&&!roster.some(function(p){return p.id===st.owner})){ if(++lostN>3){ lostN=0; st.t=now(); st.playing=false; at=performance.now(); all(snap()) } } else lostN=0;
+  } else lostN=0;
+  if(isHost){
+    Object.keys(guests).forEach(function(k){ if(Date.now()-guests[k].seen>14000) leave(k); else if(guests[k].c.open) guests[k].c.send(snap()) });
+    if(roster.length) syncCalls(); render();
+    var d=dur(); if(room.auto&&st.playing&&d>1&&raw()>=d-.3){ var n=sorted().filter(function(x){return x.kind!=='idea'})[0]; if(n){ room.q=room.q.filter(function(x){return x!==n}); push(); setSrc({id:peer.id,name:'Очередь'},n,true) } }
+  } else if(conn&&conn.open&&!waiting){
+    if(Date.now()-lastSeen>14000) rejoin(gen); else { conn.send({type:'ping'}); if(roster.length) syncCalls() }
+  }
+},3000);
+
+addEventListener('pagehide',function(){ gen++; teardown() });
+addEventListener('pageshow',function(e){ if(e.persisted) location.reload() });
+
+/* ---------- плеер ---------- */
+var v=$('v'), yt=null, ytReady=false, ytId='', ytStarted=false, local=null, loaded='', applied=0, blocked=false, drag=false;
+function key(){ return st.kind==='cast'?st.id:st.kind==='url'?st.url:st.name+'|'+st.size }
+function haveFile(){ return !!local&&local.key===key() }
+function setVol(){ var x=$('vol').value/100*duck; v.volume=x; if(ytReady&&yt) yt.setVolume(Math.round(x*100)) }
+
+/* ---------- трансляция своего файла ---------- */
+var casts={}, inCast=null, castStream=null;
+function hifi(sdp){ // стерео и нормальное качество звука фильма
+  var m=sdp.match(/a=rtpmap:(\d+) opus/i); if(!m) return sdp;
+  return sdp.replace(new RegExp('a=fmtp:'+m[1]+' .*'),function(l){ return l.trim()+';stereo=1;sprop-stereo=1;maxaveragebitrate=160000' });
+}
+function stopCasts(){ Object.keys(casts).forEach(function(k){ try{casts[k].c.close()}catch(e){} }); casts={} }
+function syncCast(){
+  if(!peer||!peer.open) return;
+  if(st.kind!=='cast'||!haveFile()){ stopCasts(); castStream=null; return }
+  if(st.owner!==peer.id){ send({type:'own',id:st.id}); return }
+  if(loaded!==key()||v.readyState<2) return;
+  if(!castStream){ castStream=v.captureStream() }
+  if(!castStream.getVideoTracks().length) return;
+  var ids=roster.map(function(p){return p.id}).filter(function(i){return i!==peer.id}), fresh=false;
+  Object.keys(casts).forEach(function(i){
+    var o=casts[i], s=o.c.peerConnection&&o.c.peerConnection.connectionState;
+    if(ids.indexOf(i)<0||s==='failed'||s==='closed'||(s!=='connected'&&Date.now()-o.at>15000)){ try{o.c.close()}catch(e){} delete casts[i]; return }
+    if(s==='connected'&&!o.ok){ o.ok=true; fresh=true;
+      o.c.peerConnection.getSenders().forEach(function(x){
+        if(!x.track||x.track.kind!=='video') return; var q=x.getParameters(); if(!q.encodings||!q.encodings.length) return;
+        q.encodings[0].maxBitrate={480:1500000,720:3000000,1080:6000000}[S.q]||3000000; q.encodings[0].scaleResolutionDownBy=Math.max(1,v.videoHeight/(+S.q||720)); x.setParameters(q).catch(function(){});
+      }); }
+  });
+  ids.forEach(function(i){ if(!casts[i]){ var c=peer.call(i,castStream,{metadata:{cast:1},sdpTransform:hifi}); if(c) casts[i]={c:c,at:Date.now()} } });
+  if(fresh&&v.paused) v.currentTime=v.currentTime; // новому зрителю нужен кадр даже на паузе
+}
+function dur(){ return st.kind==='yt'?(ytReady&&yt.getDuration?yt.getDuration()||0:0):st.kind==='cast'&&!haveFile()?(st.dur||0):(isFinite(v.duration)?v.duration||0:0) }
+function raw(){ return st.t+(st.playing?(performance.now()-at)/1000*(st.rate||1):0) }
+function now(){ var d=dur(),t=raw(); return d?Math.min(t,d):t }
+function cover(text,btn,fn){ $('cover').hidden=!text; $('ct').textContent=text||''; $('cb').hidden=!btn; $('cb').textContent=btn||''; $('cb').onclick=fn||null }
+function loadYT(id){
+  ytId=id; ytReady=false; ytStarted=false; yt=null; $('yt').textContent='';
+  var f=document.createElement('iframe'); f.id='ytf'; f.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';
+  f.referrerPolicy='strict-origin-when-cross-origin'; f.title='YouTube';
+  f.src='https://www.youtube.com/embed/'+id+'?enablejsapi=1&controls=0&disablekb=1&playsinline=1&rel=0&origin='+encodeURIComponent(location.origin);
+  $('yt').appendChild(f);
+  function go(){
+    if(ytId!==id) return;
+    var y=yt=new YT.Player(f,{events:{
+      onReady:function(){ if(yt!==y) return; ytReady=true; setVol(); render() },
+      onAutoplayBlocked:function(){ if(yt===y){ blocked=true; render() } },
+      onError:function(e){ if(yt===y) note(e.data===101||e.data===150?'Автор запретил показ этого видео на других сайтах. Возьми другое.':'YouTube не открыл видео (код '+e.data+').') },
+      onStateChange:function(e){
+        if(yt!==y) return;
+        if(e.data===1){ ytStarted=true; blocked=false }
+        if(performance.now()-applied<1500) return; // это сделали мы, а не человек
+        if(e.data===2&&st.playing&&ytStarted) send({type:'ctl',playing:false,t:y.getCurrentTime()});
+        if(e.data===1&&!st.playing) send({type:'ctl',playing:true,t:y.getCurrentTime()});
+      }}});
+  }
+  if(window.YT&&YT.Player) go();
+  else { window.onYouTubeIframeAPIReady=function(){ if(ytId) goLatest() }; goLatest=go;
+    if(!$('yta')){ var s=document.createElement('script'); s.id='yta'; s.src='https://www.youtube.com/iframe_api'; document.head.appendChild(s) } }
+}
+var goLatest;
+function unblock(){ blocked=false; if(st.kind==='yt'){ applied=performance.now(); yt.playVideo() } else v.play().catch(function(){}); render() }
+function render(){
+  if($('play').dataset.p!==String(st.playing)){ $('play').dataset.p=st.playing; $('play').textContent=''; $('play').appendChild(icon(st.playing?'pause':'play')); $('play').setAttribute('aria-label',st.playing?'Пауза':'Играть') }
+  document.body.classList.toggle('dark',st.playing&&S.dim); $('r-rate').value=String(st.rate||1);
+  if(st.kind!=='yt'&&ytId){ ytId='';yt=null;ytReady=false;$('yt').textContent='' }
+  if(st.kind==='yt'&&loaded) unload();
+  if(!st.kind) return boss(UID)?cover('Зал свободен. Что смотрим?','Выбрать фильм',openSrc):cover('Ждём, когда владелец включит фильм');
+  var t=now(), d=dur(), run=st.playing&&!(d&&raw()>=d-.3);
+  if(st.kind==='yt'){
+    if(ytId!==st.id){ blocked=false; loadYT(st.id) }
+    if(!ytReady){ cover(''); return }
+    if(yt.getPlaybackRate&&yt.getPlaybackRate()!==(st.rate||1)) yt.setPlaybackRate(st.rate||1);
+    var s=yt.getPlayerState();
+    if(run&&s!==1&&s!==3){ applied=performance.now(); yt.playVideo() }
+    if(!run&&(s===1||s===3)){ applied=performance.now(); yt.pauseVideo() }
+    if((ytStarted||t>1)&&s!==3&&Math.abs(yt.getCurrentTime()-t)>1.2){ applied=performance.now(); yt.seekTo(t,true) }
+  } else if(haveFile()||st.kind==='url'){
+    if(loaded!==key()){ unload(); loaded=key(); v.src=st.kind==='url'?st.url:URL.createObjectURL(local.f); setVol() }
+    v.hidden=false;
+    if(v.playbackRate!==(st.rate||1)) v.playbackRate=st.rate||1;
+    var net=st.kind==='url'; if(v.readyState>(net&&run?2:0)&&!v.seeking&&Math.abs(v.currentTime-t)>(net?1.2:.6)) v.currentTime=t;
+    if(run) playV(); else if(!v.paused) v.pause();
+  } else {
+    if(!inCast||inCast.peer!==st.owner){ if(loaded) unload();
+      var here=st.owner!==peer.id&&roster.some(function(p){return p.id===st.owner});
+      if(!here&&boss(UID)) cover('Трансляция прервалась. Выбери файл снова: '+st.name,'Выбрать файл',function(){ if(!v.captureStream) return note('Транслировать файл можно в Chrome на компьютере.'); pick('same') });
+      else cover(here?'Подключаю трансляцию: '+st.name:'Показ прервался. Ждём владельца'); return }
+    if(loaded!==inCast.s.id){ unload(); loaded=inCast.s.id; v.srcObject=inCast.s; setVol() }
+    v.hidden=false; playV();
+    if(blocked){ cover('Браузер ждёт твоего нажатия','Смотреть',unblock); return }
+  }
+  if(blocked&&st.playing) cover('Браузер ждёт твоего нажатия','Смотреть',unblock); else cover('');
+}
+function playV(){ if(v.paused) v.play().then(function(){ if(blocked){blocked=false;render()} }).catch(function(e){ if(e.name==='NotAllowedError'&&!blocked){ blocked=true; render() } }) }
+function unload(){ if(v.src) URL.revokeObjectURL(v.src); v.pause(); v.srcObject=null; v.removeAttribute('src'); v.playbackRate=1; v.load(); v.hidden=true; loaded=''; stopCasts(); castStream=null }
+v.onloadedmetadata=function(){ if(st.kind==='cast'&&haveFile()) send({type:'dur',id:st.id,dur:v.duration}); render() };
+v.onloadeddata=function(){ setTimeout(syncCast,300) };
+v.onclick=function(){ $('play').click() };
+v.onerror=function(){ if(v.getAttribute('src')) note(st.kind==='url'?'Видео по ссылке не открылось. Нужна прямая ссылка на файл .mp4 или .webm, а не на страницу сайта.':'Браузер не открыл этот файл. Лучше всего MP4 (H.264 и звук AAC).') };
+
+var pickMode='';
+function pick(m){ pickMode=m; $('file').value=''; $('file').click() }
+$('cbn').onclick=function(){ if(!v.captureStream) return note('Этот браузер не умеет транслировать файл. Открой сайт в Chrome на компьютере. Смотреть можно с любого устройства.'); pick('cast') };
+$('file').onchange=function(){
+  var f=this.files[0]; if(!f) return; $('dsrc').close(); var n=f.name.slice(0,200);
+  if(pickMode==='same'){
+    if(f.size!==st.size) note('Размер файла другой. Если это другая версия фильма, время может не совпасть.');
+    local={key:key(),f:f}; return render();
+  }
+  var id=pickMode==='cast'?Math.random().toString(36).slice(2,10):'';
+  local={key:id||n+'|'+f.size,f:f}; send({type:'src',kind:pickMode,id:id,name:n,size:f.size});
+};
+function wait(p,ms){ return Promise.race([p,new Promise(function(_,no){ setTimeout(no,ms) })]) }
+async function parse(u){ // ссылка -> описание фильма, иначе null
+  u=u.trim();
+  var m=u.match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:.*[?&]v=|embed\/|shorts\/|live\/))([\w-]{11})/);
+  if(m){ var n='YouTube-видео'; try{ n=(await (await wait(fetch('https://www.youtube.com/oembed?format=json&url='+encodeURIComponent('https://youtu.be/'+m[1])),2500)).json()).title||n }catch(e){} return {kind:'yt',id:m[1],name:n} }
+  m=u.match(/archive\.org\/details\/([^\/?#]+)/);
+  if(m){ try{
+      var j=await (await wait(fetch('https://archive.org/metadata/'+m[1]),8000)).json();
+      var f=j.files.filter(function(x){return /\.mp4$/i.test(x.name)}).sort(function(a,b){return b.size-a.size}), g=f.filter(function(x){return x.size<2e9})[0]||f[0];
+      if(g) return {kind:'url',url:'https://archive.org/download/'+m[1]+'/'+g.name.split('/').map(encodeURIComponent).join('/'),name:String(j.metadata&&j.metadata.title||m[1])};
+    }catch(e){} note('Не нашёл видео MP4 на этой странице archive.org.'); return null }
+  if(/^https:\/\/\S+$/i.test(u)){ var nm=u.split(/[?#]/)[0].split('/').pop(); try{ nm=decodeURIComponent(nm) }catch(e){} return {kind:'url',url:u,name:nm||'Видео по ссылке'} }
+  return null;
+}
+$('src').onsubmit=async function(e){
+  e.preventDefault(); var u=$('url').value; if(!u.trim()) return; var d=await parse(u);
+  if(!d) return note('Нужна ссылка YouTube, archive.org или прямая ссылка на видеофайл (https://….mp4).');
+  $('url').value=''; $('dsrc').close(); send(Object.assign({type:'src'},d));
+};
+
+/* ---------- субтитры ---------- */
+function parseSubs(t){
+  var out=[], sec=function(x){ return x.replace(',','.').split(':').reduce(function(a,b){return a*60+parseFloat(b)},0) };
+  String(t||'').replace(/\r/g,'').split(/\n\s*\n/).forEach(function(b){
+    var m=b.match(/((?:\d+:)?\d+:\d+[.,]\d+)\s*-->\s*((?:\d+:)?\d+:\d+[.,]\d+)[^\n]*\n([\s\S]+)/); if(!m) return;
+    var x=m[3].replace(/<[^>]*>|\{[^}]*\}/g,'').trim(); if(x) out.push([sec(m[1]),sec(m[2]),x]);
+  }); return out;
+}
+$('sb').onclick=function(){ if(subs.text) return send({type:'subs',name:'',text:''}); if(!st.kind) return note('Сначала выбери фильм, потом субтитры.'); $('sfile').value=''; $('sfile').click() };
+$('sfile').onchange=async function(){
+  var f=this.files[0]; if(!f) return; if(f.size>1000000) return note('Файл субтитров слишком большой.');
+  var b=await f.arrayBuffer(), h=new Uint8Array(b,0,Math.min(2,b.byteLength)), t;
+  if(h[0]===255&&h[1]===254) t=new TextDecoder('utf-16le').decode(b);
+  else try{ t=new TextDecoder('utf-8',{fatal:true}).decode(b) }catch(e){ t=new TextDecoder('windows-1251').decode(b) }
+  if(!parseSubs(t).length) return note('Не понял этот файл. Подходят .srt и .vtt.');
+  $('dsrc').close(); send({type:'subs',name:f.name,text:t});
+};
+var subNow='';
+setInterval(function(){
+  var x=''; if(S.subs&&cues.length){ var t=now()-S.off; x=cues.filter(function(c){return t>=c[0]&&t<c[1]}).map(function(c){return c[2]}).join('\n') }
+  if(x!==subNow){ subNow=x; $('subs').textContent=''; if(x) $('subs').appendChild(el('span','',x)) }
+},100);
+
+/* ---------- реакции, готовность, очередь, опрос ---------- */
+function fly(e,from){ if(!S.rx||$('fly').children.length>25) return; var x=el('span','',e); x.appendChild(el('small','',from)); x.style.left=5+Math.random()*80+'%'; $('fly').appendChild(x); setTimeout(function(){x.remove()},3000) }
+var lastRx=0; RX.forEach(function(e){ var b=el('button','',e,function(){ if(Date.now()-lastRx>250){ lastRx=Date.now(); send({type:'react',e:e}) } }); b.setAttribute('aria-label','Реакция '+e); $('rx').appendChild(b) });
+var popT; function pop(x){
+  if(S.toast){ $('toast').textContent=x; $('toast').hidden=false; clearTimeout(popT); popT=setTimeout(function(){$('toast').hidden=true},5000) }
+  if(S.ding&&ac){ var o=ac.createOscillator(),g=ac.createGain(); g.gain.setValueAtTime(.08,ac.currentTime); g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.25); o.frequency.value=740; o.connect(g).connect(ac.destination); o.start(); o.stop(ac.currentTime+.25) }
+}
+var counting=false;
+function count(n){ counting=n>0; var o=$('over'); o.textContent=''; if(!n) return renderRoom(); o.hidden=false; o.appendChild(el('div','big disp',n)); setTimeout(function(){count(n-1)},1000) }
+$('rdy').onclick=function(){ send({type:'rdy+'}) };
+function tally(p,n){ return Object.keys(p.v).filter(function(k){return p.v[k]===n}).length }
+var tab='chat';
+function mark(t){ document.querySelector('[data-t='+t+']').classList.add('new') }
+document.querySelectorAll('#tabs button').forEach(function(b){ b.onclick=function(){
+  tab=b.dataset.t; b.classList.remove('new'); document.querySelectorAll('#tabs button').forEach(function(x){ var on=x===b; x.setAttribute('aria-selected',on); $('t-'+x.dataset.t).hidden=!on });
+  $('log').scrollTop=1e9 } });
+var seenQ=0, seenP='';
+function renderRoom(){
+  var own=room.owner===UID, lead=boss(UID), L=$('ql'); L.textContent='';
+  if(room.q.length>seenQ&&tab!=='queue') mark('queue'); seenQ=room.q.length;
+  if(!room.q.length) L.appendChild(el('p','dim','Очередь пуста. Предложи фильм, друзья проголосуют.'));
+  sorted().forEach(function(x){
+    var d=el('div','it',x.name); d.appendChild(el('div','dim','от '+x.byName)); var w=el('div','row');
+    var b=el('button',x.v.indexOf(UID)>=0?'on':'','За: '+x.v.length,function(){ send({type:'qv',k:x.k}) }); w.appendChild(b);
+    if(x.kind!=='idea'&&allowed(UID,'src')) w.appendChild(el('button','','Включить',function(){ send({type:'qp',k:x.k}) }));
+    if(lead||x.by===UID) w.appendChild(el('button','','Убрать',function(){ send({type:'q-',k:x.k}) }));
+    d.appendChild(w); L.appendChild(d);
+  });
+  var P=$('pl'), p=room.poll; P.textContent=''; $('pf').hidden=!!p;
+  if(p){ if(p.q!==seenP&&tab!=='poll') mark('poll'); seenP=p.q;
+    var all=Object.keys(p.v).length, bx=el('div','it'); bx.appendChild(el('b','',p.q));
+    p.o.forEach(function(o,n){ var c=tally(p,n), b=el('button','opt'+(p.v[UID]===n?' on':''),null,function(){ send({type:'pv',i:n}) }); var i=el('i'); i.style.width=(all?c/all*100:0)+'%'; b.appendChild(i); b.appendChild(el('span','',o+': '+c)); bx.appendChild(b) });
+    if(lead||p.by===UID){ var w=el('div','row'); w.appendChild(el('button','','Завершить опрос',function(){ send({type:'px'}) })); bx.appendChild(w) }
+    P.appendChild(bx);
+  } else seenP='';
+  $('rname').textContent=room.name||'Кино вместе'; document.documentElement.dataset.theme=room.theme;
+  var foc=document.activeElement; [['r-name',room.name],['r-theme',room.theme],['r-pass',own?room.pass:room.pass?'Установлен':''],['r-max',String(room.max)],['r-ctl',room.perm.ctl],['r-chat',room.perm.chat],['r-mic',room.perm.mic]].forEach(function(x){ var e=$(x[0]); if(e!==foc) e.value=x[1]; e.disabled=!own });
+  $('choose').hidden=!allowed(UID,'src'); if(!st.kind) render();
+  $('r-auto').checked=room.auto; $('r-auto').disabled=!own; $('r-rate').disabled=!allowed(UID,'ctl'); $('own').hidden=!own; $('r-unban').hidden=!room.ban.length;
+  var ow=roster.filter(function(p){return p.uid===room.owner})[0]; $('lh').textContent=own?'Ты владелец. Изменения сразу видят все, настройки сохраняются.':'Меняет владелец комнаты'+(ow?': '+ow.name:', сейчас его нет в зале')+'.';
+  if(counting) return; var o=$('over'); o.textContent=''; o.hidden=!room.ready;
+  if(room.ready){ var me2=room.ready.indexOf(UID)>=0;
+    o.appendChild(el('b','','Все готовы?')); o.appendChild(el('div','',roster.map(function(q){ return (room.ready.indexOf(q.uid)>=0?'✓ ':'… ')+q.name }).join('   ')));
+    var r=el('div','row'); if(!me2){ var y=el('button','main','Я готов',function(){ send({type:'rdy'}) }); r.appendChild(y) }
+    if(allowed(UID,'ctl')) r.appendChild(el('button','','Начать без остальных',function(){ send({type:'rdygo'}) }));
+    if(lead||room.ready[0]===UID) r.appendChild(el('button','','Отмена',function(){ send({type:'rdyx'}) })); o.appendChild(r) }
+}
+$('qf').onsubmit=async function(e){ e.preventDefault(); var x=$('qi').value.trim(); if(!x) return; $('qi').value=''; var d=/^https?:/i.test(x)||/youtu\.?be|archive\.org/.test(x)?await parse(x):{kind:'idea',name:x}; if(d) send({type:'q+',item:d}); else note('Не получилось добавить эту ссылку.') };
+$('pf').onsubmit=function(e){ e.preventDefault(); var o=[].map.call(document.querySelectorAll('.po'),function(x){return x.value.trim()}).filter(Boolean);
+  if(!$('pq').value.trim()||o.length<2){ $('pl').textContent='Нужен вопрос и минимум два варианта.'; return }
+  send({type:'p+',q:$('pq').value,o:o}); this.reset() };
+
+/* ---------- настройки и клавиши ---------- */
+['r-name','r-theme','r-pass','r-max','r-ctl','r-chat','r-mic','r-auto'].forEach(function(i){ $(i).onchange=function(){
+  var x={name:$('r-name').value,theme:$('r-theme').value,pass:$('r-pass').value,max:+$('r-max').value,auto:$('r-auto').checked,perm:{ctl:$('r-ctl').value,chat:$('r-chat').value,mic:$('r-mic').value}};
+  mem('kino-room',JSON.stringify(x)); send({type:'rs',r:x}) } });
+$('r-clear').onclick=function(){ send({type:'qx'}) }; $('r-unban').onclick=function(){ send({type:'unban'}) };
+$('r-new').onclick=function(){ if(!this.dataset.s){ this.dataset.s=1; this.textContent='Старая ссылка больше не твоя. Создать?'; return } mem('kino-my',null); window.open(BASE,'_top') };
+document.querySelectorAll('dialog').forEach(function(d){ var x=d.querySelector('.x'); if(x) x.onclick=function(){ d.close() }; d.onclick=function(e){ if(e.target===d&&d.id!=='dpass') d.close() } });
+$('gear').onclick=function(){ $('dset').showModal() };
+function openSrc(){ if(!allowed(UID,'src')) return note(WHY.src); $('dsrc').showModal() }
+$('choose').onclick=openSrc;
+[['sg-room','s-room'],['sg-me','s-me']].forEach(function(x,n,l){ $(x[0]).onclick=function(){ l.forEach(function(y){ $(y[0]).setAttribute('aria-selected',y===x); $(y[1]).hidden=y!==x }) } });
+$('passf').onsubmit=function(e){ e.preventDefault(); myPass=$('pass').value.trim(); mem('kino-pass-'+ROOM,myPass); if(conn&&conn.open) conn.send({type:'hello',uid:UID,name:me,mic:micOn,own:!!OWN,pass:myPass}) };
+$('dpass').oncancel=function(e){ e.preventDefault() };
+function jump(n){ if(!st.kind) return note('Сначала выбери фильм.'); send({type:'ctl',playing:st.playing,t:Math.max(0,now()+n)}) }
+$('back').onclick=function(){ jump(-10) }; $('fwd').onclick=function(){ jump(10) };
+$('side').onclick=function(){ S.wide=!S.wide; mem('kino-set',JSON.stringify(S)); applyS() };
+var idleT; function wake(){ $('player').classList.remove('idle'); clearTimeout(idleT); idleT=setTimeout(function(){ if(st.playing) $('player').classList.add('idle') },2800) }
+['pointermove','pointerdown','keydown'].forEach(function(x){ addEventListener(x,wake) });
+if(OWN) $('hello').textContent='Это твоя комната. Как тебя зовут?';
+$('r-rate').onchange=function(){ if(!st.kind) note('Сначала выбери фильм.'); send({type:'rate',r:+this.value}); render() };
+function applyS(k){
+  document.documentElement.style.setProperty('--ss',S.ss+'px');
+  $('app').classList.toggle('solo',S.wide); $('offv').textContent=(S.off>0?'+':'')+S.off+' с';
+  voices(); document.body.classList.toggle('dark',st.playing&&S.dim);
+  gate(); showMic();
+  if(k==='q') Object.keys(casts).forEach(function(i){ casts[i].ok=false });
+  if((k==='ns'||k==='ec')&&micOn) openMic();
+}
+document.querySelectorAll('[data-s]').forEach(function(x){
+  var k=x.dataset.s, c=x.type==='checkbox'; if(c) x.checked=S[k]; else x.value=S[k];
+  x[x.type==='range'?'oninput':'onchange']=function(){ S[k]=c?x.checked:x.type==='range'?+x.value:x.value; try{ localStorage.setItem('kino-set',JSON.stringify(S)) }catch(e){} applyS(k) };
+});
+applyS();
+function ptt(on){ pttDown=on; gate() }
+addEventListener('keydown',function(e){
+  if($('app').hidden||document.querySelector('dialog[open]')||e.ctrlKey||e.metaKey||e.altKey||/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)&&e.target.type!=='checkbox') return;
+  if(e.code==='KeyV'){ if(S.ptt) ptt(true) }
+  else if(e.repeat) return;
+  else if(e.code==='Space'&&e.target.tagName!=='BUTTON'&&e.target.type!=='checkbox'){ e.preventDefault(); $('play').click() }
+  else if(e.code==='KeyF') $('fs').click();
+  else if(e.code==='KeyM') $('micb').click();
+  else if((e.code==='ArrowLeft'||e.code==='ArrowRight')&&st.kind&&e.target.getAttribute('role')!=='tab') jump(e.code==='ArrowLeft'?-10:10);
+});
+addEventListener('keyup',function(e){ if(e.code==='KeyV') ptt(false) }); addEventListener('blur',function(){ ptt(false) });
+$('play').onclick=function(){
+  if(!st.kind) return note('Сначала выбери фильм.');
+  var d=dur(), end=d&&raw()>=d-.3; send({type:'ctl',playing:end?true:!st.playing,t:end?0:now()});
+};
+$('seek').oninput=function(){ drag=true; $('time').textContent=fmt(this.value/1000*dur())+' / '+fmt(dur()) };
+$('seek').onchange=function(){ drag=false; if(dur()) send({type:'ctl',playing:st.playing,t:this.value/1000*dur()}) };
+$('vol').oninput=setVol;
+(function(){ var x=document.createElement('video'); x.volume=.5; if(x.volume!==.5) $('vol').hidden=true })();
+$('fs').onclick=function(){
+  if(document.fullscreenElement) return document.exitFullscreen();
+  if($('player').requestFullscreen) $('player').requestFullscreen().catch(function(){}); else { var on=$('player').classList.toggle('full'); document.documentElement.style.overflow=on?'hidden':''; }
+};
+function fmt(s){ s=Math.floor(s||0); var h=Math.floor(s/3600),m=Math.floor(s/60)%60; return (h?h+':'+('0'+m).slice(-2):m)+':'+('0'+s%60).slice(-2) }
+setInterval(function(){
+  if(drag||!st.kind) return; var d=dur(),t=now(); $('time').textContent=fmt(t)+' / '+fmt(d); $('seek').value=d?t/d*1000:0;
+},500);
+
+/* ---------- вход, чат, приглашение ---------- */
+try{ $('name').value=localStorage.getItem('kino-name')||'' }catch(e){}
+$('lf').onsubmit=function(e){
+  e.preventDefault(); me=$('name').value.trim(); if(!me) return;
+  try{ localStorage.setItem('kino-name',me) }catch(x){}
+  $('login').hidden=true; $('app').hidden=false; initAudio();
+  if(!window.Peer) return status('Не загрузилась библиотека связи. Обнови страницу');
+  tryHost();
+};
+$('say').onsubmit=function(e){ e.preventDefault(); var x=$('msg').value.trim(); if(x){ send({type:'chat',text:x}); $('msg').value='' } };
+$('inv').onclick=function(){
+  var b=this;
+  function ok(){ note('Ссылка скопирована. Отправь её друзьям.') }
+  function manual(){ note('Ссылка для друзей: '+LINK) }
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches) return navigator.share({title:'Кино вместе',url:LINK}).catch(function(e){ if(e.name!=='AbortError') manual() });
+  if(navigator.clipboard) navigator.clipboard.writeText(LINK).then(ok,manual); else manual();
+};
+})();
+</script>
+</body>
+</html>
