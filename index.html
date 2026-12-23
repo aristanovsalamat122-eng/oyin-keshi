@@ -16,6 +16,7 @@ html,body{margin:0;background:radial-gradient(circle at 20% 0,#2a2f63,#0f1226 60
 #app{max-width:520px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) 12px 150px}
 body::before{content:'';position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top);background:rgba(15,18,38,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:50}
 .gear.mus.off{opacity:.45}
+.mzb{margin:8px auto;max-width:520px;touch-action:manipulation}.mzb svg{width:100%;display:block}.mzp{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0}.mzpl{display:flex;align-items:center;gap:6px;background:#1b2050;border-radius:12px;padding:5px 8px;border:2px solid transparent;font-size:14px;min-width:0}.mzpl span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mzpl.on{border-color:var(--c);box-shadow:0 0 12px var(--c)}.mzc{gap:8px;margin:6px 0}.mzc .tb{flex:1}
 h1{font-size:26px;margin:6px 0 2px;text-align:center;letter-spacing:.5px}
 h2{font-size:21px;margin:8px 0}
 .sub{color:var(--mut);text-align:center;font-size:14px;margin-bottom:14px}
@@ -140,13 +141,13 @@ var L = {
     brush: 'Кисть', fill: 'Заливка', redo: 'Вернуть', size: 'Толщина', own: 'Свой', more: 'Ещё настройки', tWrite: 'Время на фразу', tDraw: 'Время на рисунок', tDesc: 'Время на описание', steps: 'Длина цепочки', auto: 'Все игроки', start0: 'Первая фраза', ownP: 'Пишут сами', randP: 'Случайная', theme: 'Тема случайных фраз', all: 'Всё вперемешку', tmix: 'Разное', tkz: 'Казахстан', twork: 'Работа', tstudy: 'Учёба', tfant: 'Фэнтези',
     likes: 'Лайки', on: 'Вкл', off: 'Выкл', albumM: 'Альбом', byHost: 'Листает хозяин', autoA: 'Авто-показ', flip: 'Секунд на кадр', names: 'Имена в альбоме', show: 'Показывать', hideN: 'Скрыть до конца',
     choices: 'Вариантов слова', hints: 'Букв-подсказок', wlang: 'Язык слов', ru: 'Русский', kk: 'Қазақша', mixL: 'Оба', custom: 'Свои слова', customP: 'Через запятую: шашлык, Алматы, наш декан…', wmode: 'Какие слова', base: 'Только базовые', both: 'Базовые + свои', onlyC: 'Только свои', scoreM: 'Очки', speedS: 'За скорость', orderS: 'По порядку', flatS: 'Всем поровну', chatM: 'Чужие догадки', showC: 'Видны всем', hideC: 'Скрыты', closeM: 'Подсказка «Почти!»', tChoose: 'Время на выбор слова',
-    sound: 'Звук', music: 'Музыка', nametaken: 'Это имя уже занято в комнате — выберите другое', vib: 'Вибрация', settings: 'Настройки', autoTag: 'авто', randTag: 'случайная фраза', host2: 'Ведущий', skipT: 'Пропустить шаг', play: 'Авто-показ', stop: 'Стоп', kick: 'Убрать', fromPrompt: 'Рисунка нет — вот фраза:', ownT: 'Своё время, секунд', avatar: 'Аватар', avHint: 'Выберите пример или настройте свой', avEdit: 'Настроить внешность', av_skin: 'Кожа', av_hair: 'Причёска', av_hcol: 'Цвет волос / платка', av_beard: 'Борода и усы', av_glass: 'Очки', av_shirt: 'Одежда',
+    sound: 'Звук', maze: 'Лабиринт', mazeD: 'Шаг или забор — дойди первым до другой стороны (2–4)', you: 'вы', mzYour: 'Ваш ход', mzTurn: 'Ходит {n}', mzWait: 'Ждём ход соперника…', mzSpect: 'Играют максимум 4 — вы смотрите', mzMove: 'Шаг', mzWall: 'Забор', mzRot: 'Повернуть', mzPut: 'Поставить', mzTapM: 'Нажмите на точку — фишка пойдёт туда', mzTapW: 'Нажмите между клетками, где поставить забор. Ещё раз — повернуть', mzOkW: 'Можно ставить ✓', mzPath: 'Нельзя: забор закрывает кому-то весь путь', mzBadWall: 'Нельзя: пересекается с другим забором', mzBadMove: 'Туда нельзя', mzNotTurn: 'Сейчас не ваш ход', mzNoWalls: 'Заборы закончились', mzGoal: 'Цель — сторона, подсвеченная вашим цветом', mzWin: 'Победа: {n}!', mzWallsL: 'Заборов осталось', mzSize: 'Размер поля', mzWallsN: 'Заборов у каждого', mzT: 'Время на ход', mzNoT: 'без лимита', mzMax: 'Играют до 4: хозяин, потом «готовые». Остальные смотрят.', music: 'Музыка', nametaken: 'Это имя уже занято в комнате — выберите другое', vib: 'Вибрация', settings: 'Настройки', autoTag: 'авто', randTag: 'случайная фраза', host2: 'Ведущий', skipT: 'Пропустить шаг', play: 'Авто-показ', stop: 'Стоп', kick: 'Убрать', fromPrompt: 'Рисунка нет — вот фраза:', ownT: 'Своё время, секунд', avatar: 'Аватар', avHint: 'Выберите пример или настройте свой', avEdit: 'Настроить внешность', av_skin: 'Кожа', av_hair: 'Причёска', av_hcol: 'Цвет волос / платка', av_beard: 'Борода и усы', av_glass: 'Очки', av_shirt: 'Одежда',
     level: 'Уровень сложности', lv1: 'Лёгкие слова, 120 с, 3 подсказки', lv2: 'Лёгкие и средние, 100 с, 2 подсказки', lv3: 'Все слова, 80 с, 2 подсказки', lv4: 'Средние и сложные, 70 с, 1 подсказка, без «Почти!»', lv5: 'Только сложные, 60 с, без подсказок, чужие догадки скрыты', lvOwn: 'Свои настройки',
     ownWord: 'Своё слово', ownWordP: 'Впишите своё слово', ownOn: 'Можно своё слово', badword: 'Слово слишком короткое', orOwn: 'или придумайте своё:', rooms: 'Открытые комнаты', noRooms: 'Пока никто не играет — создайте комнату', refresh: 'Обновить', inRoom: '{n} игр.', closed: 'Комната закрыта для новых игроков', ready: 'Я готов', notReady: 'Не готов', readyN: 'Готовы: {n} из {m}', qr: 'QR-код', openR: 'Комната открыта', closeR: 'Комната закрыта', makeHost: 'Сделать хозяином', evening: 'Итоги вечера', games: 'Игр сыграно: {n}', evReset: 'Сбросить', rules: 'Правила', close2: 'Закрыть', likeD: 'Нравится рисунок',
     who: 'Кто нарисовал?', whoD: 'Все рисуют одну тему, потом угадывают автора', whoTopic: 'Нарисуйте на тему:', whoRound: 'Раунд {n} из {m}', whoPic: 'Рисунок {n} из {m}', whoGuess: 'Кто это нарисовал?', whoMine: 'Это ваш рисунок! Молчите и не выдавайте себя', whoVoted: 'Голосов: {n} из {m}', whoWas: 'Это нарисовал(а)', whoFooled: 'Запутал(а): {n}', whoRight: 'угадал(а)', whoNot: 'Вы зайдёте в следующей игре', tVote: 'Время на угадывание', topics: 'Свои темы', topicsP: 'Через запятую: наш декан, Новый год, …', late: 'ждёт',
     rPhone: 'Каждый пишет смешную фразу. Телефоны передаются по кругу: следующий рисует фразу, следующий описывает рисунок словами, и так далее. В конце листаем альбом — что получилось из каждой фразы. Лайки = очки.',
     rDraw: 'Один выбирает слово и рисует, остальные пишут догадки. Чем быстрее угадал — тем больше очков. Рисующему +2 за каждого угадавшего. Буквы-подсказки открываются со временем. Лайк рисунку = +1 рисующему.',
-    rWho: 'Все одновременно рисуют на одну тему («Ты в 80 лет»). Потом рисунки показываются без имени — угадайте, кто автор. Угадал: +2. Автору +1 за каждого, кого он запутал. Лайк рисунку: +1.',
+    rMaze: 'Поле 9×9. Каждый начинает с середины своей стороны и должен дойти до противоположной. За ход: шаг на соседнюю клетку ИЛИ поставить забор (длиной 2 клетки) между клетками. Через соседнюю фишку можно перепрыгнуть, а если за ней забор — шагнуть по диагонали. Забор нельзя ставить так, чтобы кому-то закрыть путь совсем. Заборы: 2 игрока — по 10, 3 — по 7, 4 — по 5. Цвет забора — цвет игрока.', rWho: 'Все одновременно рисуют на одну тему («Ты в 80 лет»). Потом рисунки показываются без имени — угадайте, кто автор. Угадал: +2. Автору +1 за каждого, кого он запутал. Лайк рисунку: +1.',
     rAll: 'Реакции 😂 — кнопка справа внизу. Итоги вечера складываются за все игры. Хозяин может передать комнату, закрыть её и пропустить шаг (⏭).',
     vJoin: 'Включить звонок', vLeave: 'Выйти из звонка', vMute: 'Микрофон', vNoMic: 'Нет доступа к микрофону — разрешите его в настройках браузера', vGas: 'Звонок работает в версии на GitHub', vTip: 'Совет: в наушниках не будет эха' },
   kk: { title: 'Ойын кеші · Онлайн', sub: 'Сілтеме арқылы ойнаймыз — әркім өз телефонынан', name: 'Атыңыз', create: 'Бөлме ашу', join: 'Кіру', code: 'Бөлме коды', noroom: 'Бөлме табылмады', full: 'Бөлме толы', few: 'Кемінде 2 ойыншы керек',
@@ -159,13 +160,13 @@ var L = {
     brush: 'Қылқалам', fill: 'Бояу құю', redo: 'Қайтару', size: 'Жуандығы', own: 'Өз түсі', more: 'Қосымша баптаулар', tWrite: 'Сөйлемге уақыт', tDraw: 'Суретке уақыт', tDesc: 'Сипаттауға уақыт', steps: 'Тізбек ұзындығы', auto: 'Барлық ойыншы', start0: 'Бірінші сөйлем', ownP: 'Өздері жазады', randP: 'Кездейсоқ', theme: 'Кездейсоқ сөйлем тақырыбы', all: 'Аралас', tmix: 'Түрлі', tkz: 'Қазақстан', twork: 'Жұмыс', tstudy: 'Оқу', tfant: 'Фэнтези',
     likes: 'Лайктар', on: 'Қосу', off: 'Өшіру', albumM: 'Альбом', byHost: 'Иесі парақтайды', autoA: 'Авто-көрсету', flip: 'Кадрға секунд', names: 'Альбомдағы есімдер', show: 'Көрсету', hideN: 'Соңына дейін жасыру',
     choices: 'Сөз нұсқалары', hints: 'Әріп-көмек', wlang: 'Сөздер тілі', ru: 'Орысша', kk: 'Қазақша', mixL: 'Екеуі', custom: 'Өз сөздеріңіз', customP: 'Үтір арқылы: шашлық, Алматы, біздің декан…', wmode: 'Қай сөздер', base: 'Тек негізгі', both: 'Негізгі + өз', onlyC: 'Тек өз сөздер', scoreM: 'Ұпай', speedS: 'Жылдамдыққа', orderS: 'Рет бойынша', flatS: 'Бәріне тең', chatM: 'Басқалардың болжамы', showC: 'Бәріне көрінеді', hideC: 'Жасырын', closeM: '«Жақын!» көмегі', tChoose: 'Сөз таңдауға уақыт',
-    sound: 'Дыбыс', music: 'Музыка', nametaken: 'Бұл есім бөлмеде бар — басқасын таңдаңыз', vib: 'Діріл', settings: 'Баптаулар', autoTag: 'авто', randTag: 'кездейсоқ сөйлем', host2: 'Жүргізуші', skipT: 'Қадамды өткізу', play: 'Авто-көрсету', stop: 'Тоқтату', kick: 'Шығару', fromPrompt: 'Сурет жоқ — міне сөйлем:', ownT: 'Өз уақытыңыз, секунд', avatar: 'Аватар', avHint: 'Үлгіні таңдаңыз не өзіңіз жасаңыз', avEdit: 'Сыртқы түрін баптау', av_skin: 'Тері', av_hair: 'Шаш үлгісі', av_hcol: 'Шаш / орамал түсі', av_beard: 'Сақал-мұрт', av_glass: 'Көзілдірік', av_shirt: 'Киім',
+    sound: 'Дыбыс', maze: 'Лабиринт', mazeD: 'Қадам не қоршау — арғы жаққа бірінші жет (2–4)', you: 'сіз', mzYour: 'Сіздің жүрісіңіз', mzTurn: '{n} жүреді', mzWait: 'Қарсыластың жүрісін күтеміз…', mzSpect: 'Ең көбі 4 адам ойнайды — сіз көресіз', mzMove: 'Қадам', mzWall: 'Қоршау', mzRot: 'Бұру', mzPut: 'Қою', mzTapM: 'Нүктені басыңыз — фишка сонда барады', mzTapW: 'Қоршауды қою үшін клеткалар арасын басыңыз. Тағы бассаңыз — бұрылады', mzOkW: 'Қоюға болады ✓', mzPath: 'Болмайды: қоршау біреудің бүкіл жолын жабады', mzBadWall: 'Болмайды: басқа қоршаумен қиылысады', mzBadMove: 'Ол жаққа болмайды', mzNotTurn: 'Қазір сіздің жүрісіңіз емес', mzNoWalls: 'Қоршау бітті', mzGoal: 'Мақсат — сіздің түсіңізбен белгіленген жақ', mzWin: 'Жеңімпаз: {n}!', mzWallsL: 'Қалған қоршау', mzSize: 'Алаң өлшемі', mzWallsN: 'Әркімге қоршау', mzT: 'Жүріс уақыты', mzNoT: 'шексіз', mzMax: 'Ең көбі 4 ойнайды: алдымен иесі, сосын «дайындар». Қалғаны көреді.', music: 'Музыка', nametaken: 'Бұл есім бөлмеде бар — басқасын таңдаңыз', vib: 'Діріл', settings: 'Баптаулар', autoTag: 'авто', randTag: 'кездейсоқ сөйлем', host2: 'Жүргізуші', skipT: 'Қадамды өткізу', play: 'Авто-көрсету', stop: 'Тоқтату', kick: 'Шығару', fromPrompt: 'Сурет жоқ — міне сөйлем:', ownT: 'Өз уақытыңыз, секунд', avatar: 'Аватар', avHint: 'Үлгіні таңдаңыз не өзіңіз жасаңыз', avEdit: 'Сыртқы түрін баптау', av_skin: 'Тері', av_hair: 'Шаш үлгісі', av_hcol: 'Шаш / орамал түсі', av_beard: 'Сақал-мұрт', av_glass: 'Көзілдірік', av_shirt: 'Киім',
     level: 'Қиындық деңгейі', lv1: 'Жеңіл сөздер, 120 с, 3 көмек', lv2: 'Жеңіл және орташа, 100 с, 2 көмек', lv3: 'Барлық сөздер, 80 с, 2 көмек', lv4: 'Орташа және қиын, 70 с, 1 көмек, «Жақын!» жоқ', lv5: 'Тек қиын, 60 с, көмексіз, болжамдар жасырын', lvOwn: 'Өз баптауларым',
     ownWord: 'Өз сөзім', ownWordP: 'Өз сөзіңізді жазыңыз', ownOn: 'Өз сөзіне рұқсат', badword: 'Сөз тым қысқа', orOwn: 'немесе өз сөзіңізді ойлап табыңыз:', rooms: 'Ашық бөлмелер', noRooms: 'Әзірге ешкім ойнамайды — бөлме ашыңыз', refresh: 'Жаңарту', inRoom: '{n} ойыншы', closed: 'Бөлме жаңа ойыншыларға жабық', ready: 'Дайынмын', notReady: 'Дайын емес', readyN: 'Дайын: {n} / {m}', qr: 'QR-код', openR: 'Бөлме ашық', closeR: 'Бөлме жабық', makeHost: 'Иесі ету', evening: 'Кеш қорытындысы', games: 'Ойналған ойын: {n}', evReset: 'Нөлдеу', rules: 'Ережелер', close2: 'Жабу', likeD: 'Сурет ұнады',
     who: 'Кім салды?', whoD: 'Бәрі бір тақырыпты салады, сосын авторын табады', whoTopic: 'Мына тақырыпта салыңыз:', whoRound: '{m} раундтың {n}-і', whoPic: '{m} суреттің {n}-і', whoGuess: 'Мұны кім салды?', whoMine: 'Бұл сіздің суретіңіз! Үндемеңіз', whoVoted: 'Дауыс: {n} / {m}', whoWas: 'Мұны салған', whoFooled: 'Шатастырды: {n}', whoRight: 'тапты', whoNot: 'Келесі ойынға қосыласыз', tVote: 'Табуға уақыт', topics: 'Өз тақырыптарыңыз', topicsP: 'Үтір арқылы: біздің декан, Жаңа жыл, …', late: 'күтуде',
     rPhone: 'Әркім күлкілі сөйлем жазады. Келесі ойыншы оны салады, келесісі суретті сипаттайды, т.с.с. Соңында альбомды қараймыз. Лайктар = ұпай.',
     rDraw: 'Біреуі сөз таңдап салады, басқалары табады. Тез тапсаң — көп ұпай. Салушыға әр тапқан үшін +2. Уақыт өте әріп-көмек ашылады. Суретке лайк = +1.',
-    rWho: 'Бәрі бір уақытта бір тақырыпты салады. Сосын суреттер атсыз көрсетіледі — авторын табыңыз. Тапсаң: +2. Авторға шатастырған әрбір адам үшін +1.',
+    rMaze: 'Алаң 9×9. Әркім өз жағының ортасынан бастап, қарсы жаққа жетуі керек. Бір жүрісте: көрші клеткаға қадам НЕМЕСЕ клеткалар арасына қоршау (2 клетка) қою. Көрші фишканың үстінен секіруге болады, артында қоршау болса — қиғаш жүруге болады. Біреудің жолын толық жабатын қоршау қоюға болмайды. Қоршау: 2 ойыншы — 10, 3 — 7, 4 — 5. Қоршау түсі — ойыншы түсі.', rWho: 'Бәрі бір уақытта бір тақырыпты салады. Сосын суреттер атсыз көрсетіледі — авторын табыңыз. Тапсаң: +2. Авторға шатастырған әрбір адам үшін +1.',
     rAll: 'Реакциялар 😂 — оң жақ төменгі түйме. Кеш қорытындысы барлық ойындар бойынша жиналады. Иесі бөлмені бере алады, жаба алады, қадамды өткізе алады (⏭).',
     vJoin: 'Қоңырауды қосу', vLeave: 'Қоңыраудан шығу', vMute: 'Микрофон', vNoMic: 'Микрофонға рұқсат жоқ — браузер баптауынан рұқсат беріңіз', vGas: 'Қоңырау GitHub нұсқасында жұмыс істейді', vTip: 'Кеңес: құлаққапта жаңғырық болмайды' }
 };
@@ -175,7 +176,7 @@ var IDEAS = {
 };
 var S = { lang: ls('ok_lang') || 'ru', name: ls('ok_name') || '', code: null, pid: null, room: null, v: -1, liveV: -1, live: null, off: 0, imgs: {}, mainKey: '', busy: false, sel: loadSel(), snd: ls('ok_snd') !== '0', vib: ls('ok_vib') !== '0' };
 function loadSel() { var d = { game: 'phone', tWrite: 50, tDraw: 100, tDesc: 50, steps: 'auto', start0: 'own', theme: 'all', likes: 'on', album: 'host', flip: 6, names: 'show',
-  wRounds: 2, wDraw: 90, tVote: 25, wTopics: '', dLevel: 3, own: 'on', rounds: 1, sec: 80, diff: 'mix', choices: 3, hints: 2, wlang: 'ru', custom: '', wmode: 'both', score: 'speed', chat: 'show', close: 'on', tChoose: 15 };
+  wRounds: 2, wDraw: 90, tVote: 25, wTopics: '', dLevel: 3, own: 'on', rounds: 1, sec: 80, diff: 'mix', choices: 3, hints: 2, wlang: 'ru', custom: '', wmode: 'both', score: 'speed', chat: 'show', close: 'on', tChoose: 15, mzSize: 9, mzWallsN: 'auto', mzT: 0 };
   try { var x = JSON.parse(localStorage.getItem('ok_sel') || '{}'); for (var k in x) d[k] = x[k]; } catch (e) {} return d; }
 var LVL = { 1: { diff: 'easy', sec: 120, hints: 3, close: 'on', chat: 'show' }, 2: { diff: 'em', sec: 100, hints: 2, close: 'on', chat: 'show' }, 3: { diff: 'mix', sec: 80, hints: 2, close: 'on', chat: 'show' },
   4: { diff: 'mh', sec: 70, hints: 1, close: 'off', chat: 'show' }, 5: { diff: 'hard', sec: 60, hints: 0, close: 'off', chat: 'hide' } };
@@ -336,6 +337,7 @@ function render() {
   else if (r.game === 'phone') h = phoneScr(r);
   else if (r.game === 'draw') h = drawScr(r);
   else if (r.game === 'who') h = whoScr(r);
+  else if (r.game === 'maze') h = mazeScr(r);
   $('app').innerHTML = h;
   bind();
   upd();
@@ -345,6 +347,7 @@ function keyOf(r) {
   if (r.phase === 'lobby') return 'lobby' + r.players.length + r.owner + r.open + r.evN + r.players.map(function (p) { return p.av; }).join('');
   if (r.phase === 'over') return 'over' + r.v;
   if (r.game === 'phone') { if (r.phase === 'album') return 'alb' + g.album.c + '_' + g.album.k + '_' + r.v; return 'ph' + g.s + (g.myDone ? 'd' : ''); }
+  if (r.game === 'maze') return 'mz' + g.mc + '_' + g.turn + (g.winner || '') + MZ.mode;
   if (r.game === 'who') return 'who' + g.round + g.phase + (g.myDone ? 'd' : '') + (g.i != null ? g.i : '') + (g.phase === 'vote' ? (g.myVote || '') : '');
   if (r.game === 'draw') return 'dr' + g.turn + g.phase + (g.word && g.drawer !== r.me && g.guessed[r.me] ? 'g' : '') + (g.phase === 'draw' && g.drawer !== r.me ? 'm' + g.mask : '');
   return r.phase;
@@ -408,7 +411,8 @@ function lobby(r) {
     h += '<div class="card"><div class="lbl">' + t('choose') + '</div><div class="games">' +
       '<div class="gcard ' + (sel.game === 'phone' ? 'on' : '') + '" data-g="phone"><div class="gicon">☎</div><b>' + t('phone') + '</b><small>' + t('phoneD') + '</small></div>' +
       '<div class="gcard ' + (sel.game === 'draw' ? 'on' : '') + '" data-g="draw"><div class="gicon">✎</div><b>' + t('draw') + '</b><small>' + t('drawD') + '</small></div>' +
-      '<div class="gcard ' + (sel.game === 'who' ? 'on' : '') + '" data-g="who"><div class="gicon">🕵</div><b>' + t('who') + '</b><small>' + t('whoD') + '</small></div></div>';
+      '<div class="gcard ' + (sel.game === 'who' ? 'on' : '') + '" data-g="who"><div class="gicon">🕵</div><b>' + t('who') + '</b><small>' + t('whoD') + '</small></div>' +
+      '<div class="gcard ' + (sel.game === 'maze' ? 'on' : '') + '" data-g="maze"><div class="gicon">🧱</div><b>' + t('maze') + '</b><small>' + t('mazeD') + '</small></div></div>';
     var T2 = function (k, items, lab) { return '<div class="lbl">' + t(lab || k) + '</div>' + seg(k, items); };
     var sec = function (a) { return a.map(function (x) { return [x, x + ' с']; }); };
     // время: кнопки + поле «своё» (любое число секунд)
@@ -419,6 +423,8 @@ function lobby(r) {
         TT('tWrite', [30, 50, 80]) + TT('tDesc', [30, 50, 80]) + T2('steps', [['auto', t('auto')], [3, '3'], [4, '4'], [6, '6'], [8, '8']]) +
         T2('theme', [['all', t('all')], ['kz', t('tkz')], ['work', t('twork')], ['study', t('tstudy')], ['fantasy', t('tfant')]]) +
         T2('likes', [['on', t('on')], ['off', t('off')]]) + T2('album', [['host', t('byHost')], ['auto', t('autoA')]], 'albumM') + TT('flip', [4, 6, 10]) + T2('names', [['show', t('show')], ['hide', t('hideN')]]) + '</details>';
+    } else if (sel.game === 'maze') {
+      h += T2('mzSize', [[7, '7×7'], [9, '9×9'], [11, '11×11']]) + T2('mzWallsN', [['auto', t('auto')], [3, '3'], [5, '5'], [7, '7'], [10, '10'], [15, '15']]) + T2('mzT', [[0, t('mzNoT')], [30, '30 с'], [60, '60 с'], [90, '90 с']]) + '<div class="small mut" style="margin-top:6px">' + t('mzMax') + '</div>';
     } else if (sel.game === 'who') {
       h += '<div class="lbl">' + t('rounds') + '</div>' + seg('wRounds', [[1, '1'], [2, '2'], [3, '3'], [5, '5']]) + TT('wDraw', [60, 90, 120], 'tDraw') + TT('tVote', [15, 25, 40]) +
         '<div class="lbl">' + t('topics') + '</div><textarea id="wtopics" style="height:56px" placeholder="' + t('topicsP') + '">' + esc(sel.wTopics || '') + '</textarea>';
@@ -509,10 +515,126 @@ function drawScr(r) {
     (got ? '<div class="card center" style="color:var(--ok);font-weight:800">' + t('youGuessed', { n: got }) + '</div>' : '<div class="row" style="margin-top:8px"><input id="gs" maxlength="40" placeholder="' + t('guess') + '" autocomplete="off" enterkeyhint="send"><button class="acc" id="bGuess">➤</button></div>') +
     '<div class="chat" id="chat"></div>';
 }
+/* ===== Лабиринт (Quoridor): общая логика сервера и клиента ===== */
+function qWset_(st) { var s = {}; (st.walls || []).forEach(function (w) { s[w.o + w.x + ',' + w.y] = 1; }); return s; }
+function qBlk_(st, ws, x, y, dx, dy) {
+  var n = st.n, nx = x + dx, ny = y + dy;
+  if (nx < 0 || ny < 0 || nx >= n || ny >= n) return true;
+  if (dy === 1) return !!(ws['h' + x + ',' + y] || ws['h' + (x - 1) + ',' + y]);
+  if (dy === -1) return !!(ws['h' + x + ',' + (y - 1)] || ws['h' + (x - 1) + ',' + (y - 1)]);
+  if (dx === 1) return !!(ws['v' + x + ',' + y] || ws['v' + x + ',' + (y - 1)]);
+  return !!(ws['v' + (x - 1) + ',' + y] || ws['v' + (x - 1) + ',' + (y - 1)]);
+}
+function qAt_(st, x, y) { for (var i = 0; i < st.seats.length; i++) { var s = st.seats[i]; if (!s.out && s.x === x && s.y === y) return i; } return -1; }
+var Q_DIRS = [[0, -1], [1, 0], [0, 1], [-1, 0]];
+function qMoves_(st, i) {
+  var ws = qWset_(st), s = st.seats[i], res = [], seen = {};
+  function add(x, y) { var k = x + ',' + y; if (!seen[k]) { seen[k] = 1; res.push([x, y]); } }
+  Q_DIRS.forEach(function (d) {
+    if (qBlk_(st, ws, s.x, s.y, d[0], d[1])) return;
+    var ax = s.x + d[0], ay = s.y + d[1];
+    if (qAt_(st, ax, ay) < 0) { add(ax, ay); return; }
+    // прыжок через фишку
+    if (!qBlk_(st, ws, ax, ay, d[0], d[1]) && qAt_(st, ax + d[0], ay + d[1]) < 0) { add(ax + d[0], ay + d[1]); return; }
+    // по диагонали, если сзади забор/край/фишка
+    [[d[1], d[0]], [-d[1], -d[0]]].forEach(function (e) { if (!qBlk_(st, ws, ax, ay, e[0], e[1]) && qAt_(st, ax + e[0], ay + e[1]) < 0) add(ax + e[0], ay + e[1]); });
+  });
+  return res;
+}
+function qGoal_(st, s, x, y) { var n = st.n; return s.goal === 'N' ? y === 0 : s.goal === 'S' ? y === n - 1 : s.goal === 'W' ? x === 0 : x === n - 1; }
+function qDist_(st, i, ws) {
+  ws = ws || qWset_(st); var s = st.seats[i], n = st.n, d = {}, q = [[s.x, s.y]]; d[s.x + ',' + s.y] = 0;
+  for (var h = 0; h < q.length; h++) {
+    var c = q[h], cd = d[c[0] + ',' + c[1]]; if (qGoal_(st, s, c[0], c[1])) return cd;
+    for (var k = 0; k < 4; k++) { var D = Q_DIRS[k], nx = c[0] + D[0], ny = c[1] + D[1], key = nx + ',' + ny; if (d[key] == null && !qBlk_(st, ws, c[0], c[1], D[0], D[1])) { d[key] = cd + 1; q.push([nx, ny]); } }
+  }
+  return -1;
+}
+// 0 — можно; 'bad' — пересекается/вне поля; 'path' — перекрывает кому-то путь
+function qWallOk_(st, w) {
+  var n = st.n, x = w.x, y = w.y, o = w.o;
+  if (!(o === 'h' || o === 'v') || x < 0 || y < 0 || x > n - 2 || y > n - 2 || x !== Math.floor(x) || y !== Math.floor(y)) return 'bad';
+  var ws = qWset_(st);
+  if (ws['h' + x + ',' + y] || ws['v' + x + ',' + y]) return 'bad';
+  if (o === 'h' && (ws['h' + (x - 1) + ',' + y] || ws['h' + (x + 1) + ',' + y])) return 'bad';
+  if (o === 'v' && (ws['v' + x + ',' + (y - 1)] || ws['v' + x + ',' + (y + 1)])) return 'bad';
+  ws[o + x + ',' + y] = 1;
+  for (var i = 0; i < st.seats.length; i++) if (!st.seats[i].out && qDist_(st, i, ws) < 0) return 'path';
+  return 0;
+}
+/* ---------- Лабиринт ---------- */
+var MZ = { mode: 'move', o: 'h', pv: null, mc: -1 };
+var MZ_ROT = { S: 0, N: 180, W: -90, E: 90 };
+function mzCol(id) { return (P(id) || {}).color || '#888'; }
+function mazeScr(r) {
+  var g = r.g, me = g.me, my = me >= 0 ? g.seats[me] : null, cur = g.seats[g.turn], myTurn = r.phase === 'play' && my && cur.id === r.me;
+  if (MZ.mc !== g.mc) { if (myTurn && MZ.mc !== -1) { beep(880, 0.12); buzz(60); } MZ.mc = g.mc; MZ.pv = null; if (!my || my.w <= 0) MZ.mode = 'move'; }
+  var lab = r.phase === 'over' ? '' : (myTurn ? '🟢 ' + t('mzYour') : t('mzTurn', { n: esc(nm(cur.id)) }));
+  var h = r.phase === 'over' ? '' : head(r, lab);
+  if (r.phase === 'over') { var w = g.winner ? P(g.winner) : null; h += '<h2 class="center">🏁 ' + (w ? t('mzWin', { n: esc(w.name) }) : t('results')) + '</h2>'; }
+  h += '<div class="mzp">' + g.seats.map(function (s, i) { var p = P(s.id) || { name: '?', color: '#888' }; return '<div class="mzpl' + (i === g.turn && r.phase === 'play' ? ' on' : '') + '" style="--c:' + p.color + '">' + dot(p) + '<span class="grow">' + esc(p.name) + (s.id === r.me ? ' <small class="mut">(' + t('you') + ')</small>' : '') + '</span><b title="' + t('mzWallsL') + '">🧱' + s.w + '</b></div>'; }).join('') + '</div>';
+  h += '<div class="mzb" id="mzb"></div>';
+  if (r.phase === 'play') {
+    if (!my) h += '<div class="card center mut">👀 ' + t('mzSpect') + '</div>';
+    else if (myTurn) h += '<div class="row mzc"><button class="tb ' + (MZ.mode === 'move' ? 'on' : '') + '" id="mzMove">👣 ' + t('mzMove') + '</button><button class="tb ' + (MZ.mode === 'wall' ? 'on' : '') + '" id="mzWall" ' + (my.w > 0 ? '' : 'disabled') + '>🧱 ' + t('mzWall') + ' · ' + my.w + '</button></div>' +
+      (MZ.mode === 'wall' ? '<div class="row mzc"><button class="tb" id="mzRot">↻ ' + t('mzRot') + '</button><button class="okb grow" id="mzPut" disabled>✓ ' + t('mzPut') + '</button></div><div class="small mut center" id="mzMsg">' + t('mzTapW') + '</div>' : '<div class="small mut center">' + t('mzTapM') + '</div>');
+    else h += '<div class="small mut center">' + t('mzWait') + '</div>';
+    if (my) h += '<div class="small mut center" style="margin-top:4px">🎯 ' + t('mzGoal') + '</div>';
+  } else h += results(r);
+  return h;
+}
+function mzSvg() {
+  var r = S.room, g = r.g, n = g.n, C = 10, W = n * C, me = g.me, my = me >= 0 ? g.seats[me] : null, cur = g.seats[g.turn];
+  var myTurn = r.phase === 'play' && my && cur.id === r.me, rot = my ? MZ_ROT[my.side] : 0, c = W / 2;
+  var s = '<svg viewBox="-3 -3 ' + (W + 6) + ' ' + (W + 6) + '" id="mzsvg"><g id="mzg" transform="rotate(' + rot + ' ' + c + ' ' + c + ')">';
+  // цели — полоски цвета игрока на той стороне, куда ему надо дойти
+  g.seats.forEach(function (st) { var col = mzCol(st.id), gl = st.goal; var x = gl === 'E' ? W + 0.6 : -2.6, y = gl === 'S' ? W + 0.6 : -2.6;
+    s += gl === 'N' || gl === 'S' ? '<rect x="0" y="' + y + '" width="' + W + '" height="2" rx="1" fill="' + col + '" opacity=".8"/>' : '<rect x="' + x + '" y="0" width="2" height="' + W + '" rx="1" fill="' + col + '" opacity=".8"/>'; });
+  for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) {
+    var goalMe = my && qGoal_(g, my, x, y);
+    s += '<rect x="' + (x * C + 0.7) + '" y="' + (y * C + 0.7) + '" width="' + (C - 1.4) + '" height="' + (C - 1.4) + '" rx="1.6" fill="' + (goalMe ? mzCol(r.me) : '#2a3170') + '" fill-opacity="' + (goalMe ? 0.28 : 1) + '"/>';
+  }
+  if (g.last && g.last.t === 'm') s += '<line x1="' + (g.last.fx * C + 5) + '" y1="' + (g.last.fy * C + 5) + '" x2="' + (g.last.x * C + 5) + '" y2="' + (g.last.y * C + 5) + '" stroke="' + mzCol(g.last.id) + '" stroke-width="1" stroke-dasharray="1.5 1.5" opacity=".7"/>';
+  if (myTurn && MZ.mode === 'move') qMoves_(g, me).forEach(function (m) { s += '<circle class="mzt" data-x="' + m[0] + '" data-y="' + m[1] + '" cx="' + (m[0] * C + 5) + '" cy="' + (m[1] * C + 5) + '" r="2.2" fill="' + mzCol(r.me) + '" opacity=".75"/>'; });
+  function wall(w, col, extra) { var L = 2 * C - 1.4; return w.o === 'h' ? '<rect x="' + (w.x * C + 0.7) + '" y="' + ((w.y + 1) * C - 0.9) + '" width="' + L + '" height="1.8" rx=".9" fill="' + col + '" ' + (extra || '') + '/>' : '<rect x="' + ((w.x + 1) * C - 0.9) + '" y="' + (w.y * C + 0.7) + '" width="1.8" height="' + L + '" rx=".9" fill="' + col + '" ' + (extra || '') + '/>'; }
+  g.walls.forEach(function (w, i) { var lw = g.last && g.last.t === 'w' && i === g.walls.length - 1; s += wall(w, mzCol(w.by), lw ? 'stroke="#fff" stroke-width=".5"' : ''); });
+  if (MZ.pv) s += wall(MZ.pv, MZ.pv.bad ? '#ff4d4f' : mzCol(r.me), 'opacity=".6" stroke="#fff" stroke-width=".4" stroke-dasharray="1 1"');
+  g.seats.forEach(function (st, i) { var col = mzCol(st.id), on = i === g.turn && r.phase === 'play';
+    s += (on ? '<circle cx="' + (st.x * C + 5) + '" cy="' + (st.y * C + 5) + '" r="4.3" fill="none" stroke="' + col + '" stroke-width=".6" opacity=".9"><animate attributeName="r" values="3.6;4.6;3.6" dur="1.4s" repeatCount="indefinite"/></circle>' : '') +
+      '<circle cx="' + (st.x * C + 5) + '" cy="' + (st.y * C + 5) + '" r="3.2" fill="' + col + '" stroke="' + (st.id === r.me ? '#fff' : '#0b0e22') + '" stroke-width=".7"/>'; });
+  s += '<rect id="mzhit" x="-3" y="-3" width="' + (W + 6) + '" height="' + (W + 6) + '" fill="transparent"/></g></svg>';
+  return s;
+}
+function mzDraw() { var b = $('mzb'); if (!b || !S.room || S.room.game !== 'maze') return; b.innerHTML = mzSvg(); var sv = $('mzsvg'); if (sv) sv.onclick = mzTap; }
+function mzTap(e) {
+  var r = S.room, g = r.g; if (r.phase !== 'play' || g.me < 0 || g.seats[g.turn].id !== r.me) return;
+  var gEl = $('mzg'), sv = $('mzsvg'), pt = sv.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; var p = pt.matrixTransform(gEl.getScreenCTM().inverse()), C = 10, n = g.n;
+  if (MZ.mode === 'move') {
+    var cx = Math.floor(p.x / C), cy = Math.floor(p.y / C), ok = qMoves_(g, g.me).some(function (m) { return m[0] === cx && m[1] === cy; });
+    if (ok) { var st = g.seats[g.me]; st.x = cx; st.y = cy; mzDraw(); act('qmove', { x: cx, y: cy }); } return;
+  }
+  var gx = Math.max(1, Math.min(n - 1, Math.round(p.x / C))), gy = Math.max(1, Math.min(n - 1, Math.round(p.y / C)));
+  var rotQ = Math.abs(MZ_ROT[g.seats[g.me].side]) === 90, o = (MZ.o === 'h') !== rotQ ? 'h' : 'v';
+  if (MZ.pv && MZ.pv.x === gx - 1 && MZ.pv.y === gy - 1 && MZ.pv.o === o) { MZ.o = MZ.o === 'h' ? 'v' : 'h'; o = o === 'h' ? 'v' : 'h'; }
+  mzPv(gx - 1, gy - 1, o);
+}
+function mzPv(x, y, o) {
+  var g = S.room.g, e = qWallOk_(g, { x: x, y: y, o: o }); MZ.pv = { x: x, y: y, o: o, bad: !!e };
+  var m = $('mzMsg'); if (m) m.textContent = e ? t(e === 'path' ? 'mzPath' : 'mzBadWall') : t('mzOkW');
+  var b = $('mzPut'); if (b) b.disabled = !!e; mzDraw();
+}
+function mzBind() {
+  var on = function (id, f) { var e = $(id); if (e) e.onclick = f; };
+  mzDraw();
+  on('mzMove', function () { MZ.mode = 'move'; MZ.pv = null; S.mainKey = ''; render(); });
+  on('mzWall', function () { MZ.mode = 'wall'; S.mainKey = ''; render(); });
+  on('mzRot', function () { MZ.o = MZ.o === 'h' ? 'v' : 'h'; if (MZ.pv) mzPv(MZ.pv.x, MZ.pv.y, MZ.pv.o === 'h' ? 'v' : 'h'); });
+  on('mzPut', function () { if (!MZ.pv || MZ.pv.bad) return; this.disabled = true; var w = MZ.pv; act('qwall', { x: w.x, y: w.y, o: w.o }); });
+}
 /* ---------- правила, QR, реакции ---------- */
 function modal(html) { var m = document.createElement('div'); m.className = 'modal'; m.innerHTML = '<div class="card">' + html + '<button class="block acc" data-x>' + t('close2') + '</button></div>'; m.onclick = function (e) { if (e.target === m || e.target.hasAttribute('data-x')) m.remove(); }; document.body.appendChild(m); }
 function showRules(g) {
-  var all = [['phone', '☎', 'rPhone'], ['draw', '✎', 'rDraw'], ['who', '🕵', 'rWho']];
+  var all = [['phone', '☎', 'rPhone'], ['draw', '✎', 'rDraw'], ['who', '🕵', 'rWho'], ['maze', '🧱', 'rMaze']];
   modal('<h2>' + t('rules') + '</h2>' + all.filter(function (x) { return !g || x[0] === g; }).map(function (x) { return '<div style="margin:10px 0"><b>' + x[1] + ' ' + t(x[0]) + '</b><div class="mut" style="margin-top:4px">' + t(x[2]) + '</div></div>'; }).join('') + '<div class="small mut" style="margin:10px 0">' + t('rAll') + '</div>');
 }
 function showQR() {
@@ -648,6 +770,7 @@ setInterval(function () {
 function bind() {
   var r = S.room;
   cvBind();
+  if (r.game === 'maze' && r.g) mzBind();
   if (r.phase === 'album') { var es = document.querySelectorAll('.entry'); if (es.length > 1) setTimeout(function () { es[es.length - 1].scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 150); }
   document.querySelectorAll('img[data-img]').forEach(function (im) { var id = im.getAttribute('data-img'); if (S.imgs[id]) im.src = S.imgs[id]; else call('apiImg', S.code, id).then(function (d) { if (d) { S.imgs[id] = d; im.src = d; } }); });
   var on = function (id, f) { var e = $(id); if (e) e.onclick = f; };
@@ -663,7 +786,7 @@ function bind() {
   });
   var cu = $('custom'); if (cu) cu.oninput = function () { S.sel.custom = cu.value; saveSel(); };
   document.querySelectorAll('details.more').forEach(function (d) { d.open = !!S.moreOpen; d.ontoggle = function () { S.moreOpen = d.open; }; });
-  on('bStart', function () { this.disabled = true; var s = S.sel; saveSel(); act('start', { game: s.game, opts: s.game === 'who' ? { rounds: s.wRounds, tDraw: s.wDraw, tVote: s.tVote, custom: s.wTopics } : s.game === 'phone' ? { tWrite: s.tWrite, tDraw: s.tDraw, tDesc: s.tDesc, steps: s.steps, start: s.start0, theme: s.theme, likes: s.likes, album: s.album, flip: s.flip, names: s.names } : { level: s.dLevel, own: s.own, rounds: s.rounds, sec: s.sec, diff: s.diff, custom: s.custom, wmode: s.wmode, wlang: s.wlang, choices: s.choices, hints: s.hints, tChoose: s.tChoose, score: s.score, chat: s.chat, close: s.close } }); });
+  on('bStart', function () { this.disabled = true; var s = S.sel; saveSel(); act('start', { game: s.game, opts: s.game === 'maze' ? { size: s.mzSize, walls: s.mzWallsN, tTurn: s.mzT } : s.game === 'who' ? { rounds: s.wRounds, tDraw: s.wDraw, tVote: s.tVote, custom: s.wTopics } : s.game === 'phone' ? { tWrite: s.tWrite, tDraw: s.tDraw, tDesc: s.tDesc, steps: s.steps, start: s.start0, theme: s.theme, likes: s.likes, album: s.album, flip: s.flip, names: s.names } : { level: s.dLevel, own: s.own, rounds: s.rounds, sec: s.sec, diff: s.diff, custom: s.custom, wmode: s.wmode, wlang: s.wlang, choices: s.choices, hints: s.hints, tChoose: s.tChoose, score: s.score, chat: s.chat, close: s.close } }); });
   document.querySelectorAll('[data-kick]').forEach(function (b) { b.onclick = function () { act('kick', { id: b.getAttribute('data-kick') }); }; });
   on('bSkip', function () { act('skip'); });
   on('bReady', function () { act('ready'); });
