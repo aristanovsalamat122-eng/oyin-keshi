@@ -95,7 +95,7 @@ dialog::backdrop{background:rgba(0,0,0,.65)}dialog[open]{display:flex;flex-direc
 @media(max-width:860px){
 #app,#app.solo{height:auto;min-height:100dvh;display:flex;flex-direction:column;padding:8px 10px 12px}main{display:contents}
 #player{flex:none;position:sticky;top:0;z-index:7}#stage{aspect-ratio:16/9;flex:none}
-#app aside,#app.solo aside{display:flex;flex:1;min-height:340px;height:340px}#side{display:none}header{flex-wrap:wrap}#inv span,#micb span{display:none}#act{gap:8px}#rx button{min-width:0;padding:4px 7px}#ctl>svg{display:none}#vol{width:58px}#ctl .bare{min-width:38px;padding:7px}
+#app aside,#app.solo aside{display:flex;flex:1;min-height:260px;height:260px}#side{display:none}header{flex-wrap:wrap}#inv span,#micb span{display:none}#act{gap:8px}#rx button{min-width:0;padding:4px 7px}#ctl>svg{display:none}#vol{width:58px}#ctl .bare{min-width:38px;padding:7px}
 .set select,.set input[type=text]{width:46%}.set input[type=range]{width:110px}}
 /* весь экран */
 #app{padding-top:max(12px,env(safe-area-inset-top))}#mic2,#chat2{display:none;position:relative}
@@ -117,7 +117,7 @@ dialog::backdrop{background:rgba(0,0,0,.65)}dialog[open]{display:flex;flex-direc
 #app #player.mini{position:fixed;z-index:14;right:372px;top:calc(130px + env(safe-area-inset-top));width:clamp(200px,46vw,340px);flex:none;box-shadow:0 8px 30px rgba(0,0,0,.6);touch-action:none}
 #player.mini #ctl{display:none}#app #player.mini #stage{aspect-ratio:16/9;flex:none}#player.mini #cover{font-size:13px;padding:6px;gap:6px}#tap{cursor:pointer}#player.mini #tap{cursor:grab;touch-action:none}
 #player.mini #tap::after{content:"⤢";position:absolute;right:6px;top:6px;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:rgba(0,0,0,.65);color:#fff;font-size:17px}
-@media(max-width:860px){#app #player.mini{right:16px;top:calc(232px + env(safe-area-inset-top))}#app{padding-top:max(8px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom))}#ctl #seek{flex:1 1 calc(100% - 150px)}#ctl #time{flex:none;order:0}#ctl button,#ctl #vol{order:1}#ctl button.bare{flex:1 1 38px;max-width:64px}#ctl #vol{flex:1 1 50px}}
+@media(max-width:860px){#app #player.mini{right:16px;top:calc(232px + env(safe-area-inset-top))}#app{padding-top:max(8px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom))}#ctl #seek{flex:1 1 calc(100% - 170px)}#ctl #time{flex:none;order:0}#ctl::before{content:"";flex:0 0 100%;order:1}#ctl button,#ctl #vol{order:2}#ctl button.bare{flex:1 1 38px;max-width:64px}#ctl #vol{flex:1 1 50px}}
 </style>
 </head>
 <body>
