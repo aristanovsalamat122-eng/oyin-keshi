@@ -99,7 +99,7 @@ dialog::backdrop{background:rgba(0,0,0,.65)}dialog[open]{display:flex;flex-direc
 .set select,.set input[type=text]{width:46%}.set input[type=range]{width:110px}}
 /* весь экран */
 #app{padding-top:max(12px,env(safe-area-inset-top))}#mic2,#chat2{display:none;position:relative}
-#tap{position:absolute;inset:0;z-index:5;display:none}#player.shield #tap,#player.mini #tap{display:block}
+#tap{position:absolute;inset:0;z-index:5;display:none}#player.full.safe #tap{display:block}#player.mini #tap{display:block;z-index:7}#cover{z-index:5}#over{z-index:6}#stage{overflow:hidden}#fill{display:none}
 #app #player.full{--r:0px;--b:0px;position:fixed;inset:0;z-index:15;border-radius:0;display:block;width:auto;height:auto}
 #app #player.full #stage{position:absolute;inset:0 var(--r) var(--b) 0;aspect-ratio:auto}
 #player.full #ctl{position:absolute;left:0;right:var(--r);bottom:var(--b);z-index:6;background:linear-gradient(#0000,rgba(0,0,0,.82) 38%);padding:26px max(10px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));transition:opacity .3s}
@@ -113,11 +113,18 @@ dialog::backdrop{background:rgba(0,0,0,.65)}dialog[open]{display:flex;flex-direc
 @media(orientation:portrait){#app #player.full.chat{--r:0px;--b:58%}#app #player.full.chat aside{top:auto;left:0;width:auto;height:58%;padding-top:10px}}
 #player.full #toast{left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));top:calc(10px + env(safe-area-inset-top));max-width:520px;margin:0 auto;font-size:17px;padding:11px 16px;background:rgba(20,8,10,.88)}
 #toast{animation:drop .25s ease-out}#toast b{color:var(--a);margin-right:8px}#toast span{overflow-wrap:anywhere}@keyframes drop{from{transform:translateY(-16px);opacity:0}}
+#note{pointer-events:none}body:has(#player.full) #note{bottom:calc(120px + env(safe-area-inset-bottom))}
+@media(orientation:landscape){
+#player.full.touch #fill{display:inline-flex}
+#app #player.full.fill:not(.chat) #stage iframe{--w:calc(100vw + env(safe-area-inset-left));left:calc(-1*env(safe-area-inset-left));right:auto;width:var(--w);height:max(100%,calc(var(--w)*9/16));top:50%;bottom:auto;transform:translateY(-50%)}
+#app #player.full.fill.cc:not(.chat) #stage iframe{top:auto;bottom:0;transform:none}
+#app #player.full.fill:not(.chat) #stage video{object-fit:cover}}
 /* мини-окно */
 #app #player.mini{position:fixed;z-index:14;right:372px;top:calc(130px + env(safe-area-inset-top));width:clamp(200px,46vw,340px);flex:none;box-shadow:0 8px 30px rgba(0,0,0,.6);touch-action:none}
 #player.mini #ctl{display:none}#app #player.mini #stage{aspect-ratio:16/9;flex:none}#player.mini #cover{font-size:13px;padding:6px;gap:6px}#tap{cursor:pointer}#player.mini #tap{cursor:grab;touch-action:none}
 #player.mini #tap::after{content:"⤢";position:absolute;right:6px;top:6px;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:rgba(0,0,0,.65);color:#fff;font-size:17px}
 @media(max-width:860px){#app #player.mini{right:16px;top:calc(232px + env(safe-area-inset-top))}#app{padding-top:max(8px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom))}#ctl #seek{flex:1 1 calc(100% - 170px)}#ctl #time{flex:none;order:0}#ctl::before{content:"";flex:0 0 100%;order:1}#ctl button,#ctl #vol{order:2}#ctl button.bare{flex:1 1 38px;max-width:64px}#ctl #vol{flex:1 1 50px}}
+@media(orientation:landscape){#app #player.full.touch #ctl{flex-wrap:nowrap}#app #player.full.touch #ctl::before{display:none}#app #player.full.touch #ctl #seek{flex:1 1 60px}#app #player.full.touch #ctl button.bare{flex:0 0 44px}#app #player.full.touch #ctl #play{order:-1}}
 </style>
 </head>
 <body>
@@ -128,7 +135,7 @@ dialog::backdrop{background:rgba(0,0,0,.65)}dialog[open]{display:flex;flex-direc
 <symbol id="i-mic" viewBox="0 0 24 24"><path d="M9 6a3 3 0 016 0v5a3 3 0 01-6 0zM5.5 11a6.5 6.5 0 0013 0M12 17.5V21"/></symbol><symbol id="i-moff" viewBox="0 0 24 24"><path d="M9 6a3 3 0 016 0v5a3 3 0 01-6 0zM5.5 11a6.5 6.5 0 0013 0M12 17.5V21M4 3l16 18"/></symbol>
 <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 005.700 0l3-3a4 4 0 00-5.700-5.700l-1 1M14 10a4 4 0 00-5.700 0l-3 3a4 4 0 005.700 5.700l1-1"/></symbol><symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
 <symbol id="i-film" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 5v14M16 5v14M4 12h16"/></symbol><symbol id="i-cast" viewBox="0 0 24 24"><path d="M4 8V5h16v14h-6M4 12a7 7 0 017 7M4 16a3 3 0 013 3"/></symbol><symbol id="i-cc" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM7 15h5M15 15h2M7 11h2M12 11h5"/></symbol>
-<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-side" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM15 5v14"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H11l-5 4v-4H4z"/></symbol><symbol id="i-pip" viewBox="0 0 24 24"><path d="M21 10V5H3v14h7"/><path d="M13 13h8v6h-8z" fill="currentColor"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M5 12h13M12 5l7 7-7 7"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-side" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM15 5v14"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H11l-5 4v-4H4z"/></symbol><symbol id="i-pip" viewBox="0 0 24 24"><path d="M21 10V5H3v14h7"/><path d="M13 13h8v6h-8z" fill="currentColor"/></symbol><symbol id="i-fill" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM10 12H6M8 10l-2 2 2 2M14 12h4M16 10l2 2-2 2"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M5 12h13M12 5l7 7-7 7"/></symbol>
 </defs></svg>
 
 <div id="login"><form id="lf"><h1>Кино вместе</h1><div>
@@ -149,7 +156,7 @@ dialog::backdrop{background:rgba(0,0,0,.65)}dialog[open]{display:flex;flex-direc
       <div id="ctl"><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Перемотка">
         <button id="play" class="bare" aria-label="Играть"></button><button id="back" class="bare" aria-label="Назад 10 секунд" title="Назад 10 секунд"><svg><use href="#i-back"/></svg></button><button id="fwd" class="bare" aria-label="Вперёд 10 секунд" title="Вперёд 10 секунд"><svg><use href="#i-fwd"/></svg></button>
         <span id="time">0:00 / 0:00</span><svg aria-hidden="true"><use href="#i-vol"/></svg><input type="range" id="vol" min="0" max="100" value="80" aria-label="Громкость фильма">
-        <button id="side" class="bare" aria-label="Скрыть или показать чат" title="Скрыть или показать чат"><svg><use href="#i-side"/></svg></button><button id="pip" class="bare" aria-label="Картинка в картинке" title="Картинка в картинке"><svg><use href="#i-pip"/></svg></button><button id="mic2" class="bare"></button><button id="chat2" class="bare" aria-label="Чат"><svg><use href="#i-chat"/></svg></button><button id="fs" class="bare" aria-label="Весь экран" title="Весь экран"><svg><use href="#i-fs"/></svg></button></div>
+        <button id="side" class="bare" aria-label="Скрыть или показать чат" title="Скрыть или показать чат"><svg><use href="#i-side"/></svg></button><button id="fill" class="bare" aria-label="Заполнить экран" title="Заполнить экран"><svg><use href="#i-fill"/></svg></button><button id="pip" class="bare" aria-label="Картинка в картинке" title="Картинка в картинке"><svg><use href="#i-pip"/></svg></button><button id="mic2" class="bare"></button><button id="chat2" class="bare" aria-label="Чат"><svg><use href="#i-chat"/></svg></button><button id="fs" class="bare" aria-label="Весь экран" title="Весь экран"><svg><use href="#i-fs"/></svg></button></div>
     </div>
     <div id="act" class="row"><div class="row"><button id="choose" class="main"><svg><use href="#i-film"/></svg>Выбрать фильм</button><button id="rdy">Все готовы?</button></div><div id="rx"></div></div>
   </main>
@@ -206,6 +213,9 @@ dialog::backdrop{background:rgba(0,0,0,.65)}dialog[open]{display:flex;flex-direc
 <script>
 var BASE = location.origin+location.pathname.replace(/index\.html$/,'');
 var ROOM = (new URLSearchParams(location.search).get('room')||'').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,24), FRESH = ROOM.length<8;
+(function(){ var m=location.hash.match(/^#me=(\w{6,12})\.([01])\.(.*)$/); if(!m||ROOM.length<8) return; // тот же человек перешёл из иконки в Safari
+  try{ localStorage.setItem('kino-uid-'+ROOM,m[1]); if(m[2]==='1') localStorage.setItem('kino-my',ROOM); localStorage.setItem('kino-name',decodeURIComponent(m[3]).slice(0,24)) }catch(e){}
+  history.replaceState(null,'',location.pathname+location.search) })();
 if(FRESH) ROOM = Array.from(crypto.getRandomValues(new Uint8Array(6)),function(b){return ('0'+b.toString(16)).slice(-2)}).join('');
 </script>
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
@@ -227,13 +237,13 @@ var ac, out, outStream, micStream = null, micOn = false;
 var UID = mem('kino-uid-'+ROOM)||Math.random().toString(36).slice(2,12); mem('kino-uid-'+ROOM,UID);
 var room = {owner:'',mods:[],ban:[],name:'',theme:'red',perm:{ctl:'all',chat:'all',mic:'all'},pass:'',max:8,auto:true,q:[],poll:null,ready:null}, subs = {name:'',text:''}, cues = [], applied2=false, seen=false, waiting=false, pv={};
 var RX = ['😂','😱','😍','😢','👏','🔥'];
-var S = {ptt:false,ns:true,ec:true,voice:100,duck:true,duckTo:30,subs:true,ss:26,off:0,wide:false,dim:true,rx:true,toast:true,ding:false,q:'720'};
+var S = {ptt:false,ns:true,ec:true,voice:100,duck:true,duckTo:30,subs:true,ss:26,off:0,wide:false,dim:true,rx:true,toast:true,ding:false,fill:true,q:'720'};
 try{ var saved=JSON.parse(localStorage.getItem('kino-set')||'{}'); Object.keys(S).forEach(function(k){ if(typeof saved[k]===typeof S[k]) S[k]=saved[k] }) }catch(e){}
 function el(t,c,x,f){ var e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; if(f) e.onclick=f; return e }
 function rnd(){ return Math.random().toString(36).slice(2,10) }
 
 function icon(n){ var s=document.createElementNS('http://www.w3.org/2000/svg','svg'),u=document.createElementNS('http://www.w3.org/2000/svg','use'); u.setAttribute('href','#i-'+n); s.appendChild(u); return s }
-var noteT; function note(x,chat){ if(chat) log('',x); var n=$('note'); n.textContent=x; try{ if(n.matches(':popover-open')) n.hidePopover(); n.showPopover() }catch(e){ if(!chat) log('',x) } clearTimeout(noteT); noteT=setTimeout(function(){ try{n.hidePopover()}catch(e){} },4500) }
+var noteT; function note(x,chat,ms){ if(chat) log('',x); var n=$('note'); n.textContent=x; try{ if(n.matches(':popover-open')) n.hidePopover(); n.showPopover() }catch(e){ if(!chat) log('',x) } clearTimeout(noteT); noteT=setTimeout(function(){ try{n.hidePopover()}catch(e){} },ms||4500) }
 function ended(x){ gen++; teardown(); unload(); $('end').textContent=x; $('end').hidden=false }
 function boss(uid){ return uid===room.owner||room.mods.indexOf(uid)>=0 }
 function allowed(uid,k){ if(k==='src') return boss(uid); return room.perm[k]==='all'||boss(uid)||!roster.some(function(p){return boss(p.uid)}) }
@@ -491,7 +501,7 @@ function got(d){
   else if(d.type==='note') note(d.text,1);
   else if(d.type==='mute'){ if(micOn){ $('micb').click(); note(d.by+' выключает твой микрофон. Включи снова, когда будет можно.') } }
   else if(d.type==='kicked') ended('Тебя исключили из этой комнаты.');
-  else if(d.type==='dup') ended('Комната уже открыта в другой вкладке.');
+  else if(d.type==='dup') { ended('Комната уже открыта в другой вкладке.'); $('end').appendChild(el('button','main','Смотреть здесь',function(){ location.reload() })) }
   else if(d.type==='pass'){ waiting=true; status('Нужен пароль'); if(!$('dpass').open) $('dpass').showModal(); if(d.bad) note('Пароль не подошёл.') }
   else if(d.type==='roster'){ roster=d.list; drawPeople(); syncCalls(); syncCast(); render() }
   else if(d.type==='state'){ if(!isHost){ seen=true; st=d.s; at=performance.now() } render() }
@@ -557,18 +567,19 @@ function cover(text,btn,fn){ $('cover').hidden=!text; $('ct').textContent=text||
 function loadYT(id){
   ytId=id; ytReady=false; ytStarted=false; yt=null; $('yt').textContent='';
   var f=document.createElement('iframe'); f.id='ytf'; f.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';
-  f.referrerPolicy='strict-origin-when-cross-origin'; f.title='YouTube';
-  f.src='https://www.youtube.com/embed/'+id+'?enablejsapi=1&controls=0&disablekb=1&playsinline=1&rel=0&origin='+encodeURIComponent(location.origin);
+  f.referrerPolicy='strict-origin-when-cross-origin'; f.title='YouTube'; f.allowFullscreen=true;
+  f.src='https://www.youtube.com/embed/'+id+'?enablejsapi=1'+(ytNat===id?'&controls=1&playsinline=0&start='+Math.floor(now()):'&controls=0&disablekb=1&playsinline=1')+'&rel=0&origin='+encodeURIComponent(location.origin);
   $('yt').appendChild(f);
   function go(){
     if(ytId!==id) return;
     var y=yt=new YT.Player(f,{events:{
       onReady:function(){ if(yt!==y) return; ytReady=true; setVol(); render() },
-      onAutoplayBlocked:function(){ if(yt===y){ blocked=true; render() } },
+      onAutoplayBlocked:function(){ if(yt===y&&ytNat!==id){ blocked=true; render() } },
       onError:function(e){ if(yt===y) note(e.data===101||e.data===150?'Автор запретил показ этого видео на других сайтах. Возьми другое.':'YouTube не открыл видео (код '+e.data+').') },
       onStateChange:function(e){
         if(yt!==y) return;
-        if(e.data===1){ ytStarted=true; blocked=false }
+        if(e.data===1){ var first=!ytStarted; ytStarted=true; blocked=false; if(first) setTimeout(render,0) }
+        if(ytNat===id){ if(e.data===2&&st.playing) setTimeout(function(){ if(yt===y&&ytNat===id&&st.playing&&!document.hidden&&y.getPlayerState()===2){ ytNat=''; ytId=''; render() } },1200); return } // закрыли плеер телефона: возвращаем фильм на страницу
         if(performance.now()-applied<1500) return; // это сделали мы, а не человек
         if(e.data===1||e.data===2) byHand(y,e.data===1);
       }}});
@@ -577,7 +588,7 @@ function loadYT(id){
   else { window.onYouTubeIframeAPIReady=function(){ if(ytId) goLatest() }; goLatest=go;
     if(!$('yta')){ var s=document.createElement('script'); s.id='yta'; s.src='https://www.youtube.com/iframe_api'; document.head.appendChild(s) } }
 }
-var goLatest, sought=null, vkTap=false;
+var goLatest, sought=null, vkTap=false, ytNat='';
 // нажали прямо в плеере, а не нашей кнопкой. Свернули приложение: фильм у остальных не трогаем
 function byHand(y,play){ setTimeout(function(){ if(yt!==y||document.hidden||y.getPlayerState()!==(play?1:2)) return;
   if(!play&&st.playing&&ytStarted||play&&!st.playing) send({type:'ctl',playing:play,t:y.getCurrentTime()}) },400) }
@@ -600,7 +611,7 @@ function loadVK(id){ // официальный плеер VK Видео с те�
       seekTo:function(t){ p.seek(t); T=t; seenAt=performance.now() } };
     function on(n,fn){ p.on(n,function(e){ if(yt===y) fn(e||{}) }) }
     function ready(e){ tick(e); if(!ytReady){ ytReady=true; setVol(); render() } }
-    function plays(e){ tick(e); s=1; ytStarted=true; if(blocked){ blocked=false; render() } if(performance.now()-applied>1500) byHand(y,true) }
+    function plays(e){ tick(e); s=1; ytStarted=true; if(blocked){ blocked=false } setTimeout(render,0); if(performance.now()-applied>1500) byHand(y,true) }
     on('inited',ready); on('started',plays); on('resumed',plays);
     on('timeupdate',function(e){ var first=!D; if(s!==1&&!ad&&e.state==='playing') s=1; tick(e); if(!ytReady) ready(e); if(first&&D) render() });
     on('paused',function(e){ tick(e); s=2; if(!ad&&performance.now()-applied>1500) byHand(y,false) });
@@ -612,6 +623,7 @@ function loadVK(id){ // официальный плеер VK Видео с те�
 }
 function unblock(){ blocked=false; vkTap=true; if(emb()){ applied=performance.now(); yt.playVideo() } else v.play().catch(function(){}); render() }
 function render(){
+  $('player').classList.toggle('safe',!emb()||ytStarted);
   if($('play').dataset.p!==String(st.playing)){ $('play').dataset.p=st.playing; $('play').textContent=''; $('play').appendChild(icon(st.playing?'pause':'play')); $('play').setAttribute('aria-label',st.playing?'Пауза':'Играть') ; wake() }
   document.body.classList.toggle('dark',st.playing&&S.dim); $('r-rate').value=String(st.rate||1);
   if(!emb()&&ytId){ ytId='';yt=null;ytReady=false;$('yt').textContent='' }
@@ -620,7 +632,7 @@ function render(){
   var t=now(), d=dur(), run=st.playing&&!(d&&raw()>=d-.3);
   if(emb()){
     if(ytId!==st.id){ blocked=false; vkTap=false; if(st.kind==='vk') loadVK(st.id); else loadYT(st.id) }
-    if(!ytReady){ cover(''); return }
+    if(!ytReady||(ytNat===st.id&&!ytStarted)){ cover(''); return }
     if(yt.getPlaybackRate&&yt.getPlaybackRate()!==(st.rate||1)) yt.setPlaybackRate(st.rate||1);
     var s=yt.getPlayerState();
     if(run&&s!==1&&s!==3){ applied=performance.now(); yt.playVideo() }
@@ -782,8 +794,10 @@ $('dpass').oncancel=function(e){ e.preventDefault() };
 function jump(n){ if(!st.kind) return note('Сначала выбери фильм.'); send({type:'ctl',playing:st.playing,t:Math.max(0,now()+n)}) }
 $('back').onclick=function(){ jump(-10) }; $('fwd').onclick=function(){ jump(10) };
 $('side').onclick=function(){ S.wide=!S.wide; mem('kino-set',JSON.stringify(S)); applyS() };
-var idleT, shT; function wake(){ var P=$('player').classList; if(P.contains('idle')){ P.remove('idle'); clearTimeout(shT); shT=setTimeout(function(){ P.remove('shield') },400) } // первый тап только показывает кнопки
-  clearTimeout(idleT); idleT=setTimeout(function(){ if(!st.playing||blocked||drag||!P.contains('full')) return; clearTimeout(shT); P.add('idle'); P.add('shield') },3000) }
+var idleT, TOUCH=matchMedia('(pointer:coarse)').matches, IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1);
+function hush(){ if(st.playing&&!blocked&&!drag&&$('player').classList.contains('full')) $('player').classList.add('idle') }
+function wake(){ $('player').classList.remove('idle'); clearTimeout(idleT); idleT=setTimeout(hush,3000) }
+$('player').classList.toggle('touch',TOUCH);
 ['pointermove','pointerdown','keydown','input'].forEach(function(x){ addEventListener(x,wake) });
 if(OWN) $('hello').textContent='Это твоя комната. Как тебя зовут?';
 $('r-rate').onchange=function(){ if(!st.kind) note('Сначала выбери фильм.'); send({type:'rate',r:+this.value}); render() };
@@ -818,10 +832,10 @@ $('play').onclick=function(){
 $('seek').oninput=function(){ drag=true; $('time').textContent=fmt(this.value/1000*dur())+' / '+fmt(dur()) };
 $('seek').onchange=function(){ drag=false; if(dur()) send({type:'ctl',playing:st.playing,t:this.value/1000*dur()}) };
 $('vol').oninput=setVol;
-if(/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1)) $('vol').hidden=true;
+if(IOS) $('vol').hidden=true;
 function setFull(on){
   var P=$('player'), A=document.querySelector('aside'); if(P.classList.contains('full')===on) return; if(on) mini(false);
-  P.classList.toggle('full',on); P.classList.remove('chat','idle','shield'); (on?P:$('app')).appendChild(A); $('log').scrollTop=1e9; $('chat2').classList.remove('new');
+  P.classList.toggle('full',on); P.classList.remove('chat','idle'); (on?P:$('app')).appendChild(A); $('log').scrollTop=1e9; $('chat2').classList.remove('new');
   document.documentElement.style.overflow=on?'hidden':''; $('fs').setAttribute('aria-label',on?'Выйти из полного экрана':'Весь экран'); fit(); wake();
 }
 $('fs').onclick=function(){
@@ -836,23 +850,39 @@ function fit(){ // клавиатура телефона не должна за�
   P.style.top=k?w.offsetTop+'px':''; P.style.bottom=k?'auto':''; P.style.height=k?w.height+'px':'';
 }
 if(window.visualViewport){ visualViewport.addEventListener('resize',fit); visualViewport.addEventListener('scroll',fit) }
+function applyFill(){ $('player').classList.toggle('fill',TOUCH&&S.fill); $('fill').title=S.fill?'Показать кадр целиком':'Заполнить экран'; $('fill').setAttribute('aria-label',$('fill').title); $('fill').style.color=S.fill?'var(--a)':'' }
+$('fill').onclick=function(){ S.fill=!S.fill; mem('kino-set',JSON.stringify(S)); applyFill(); note(S.fill?'Фильм на весь экран, края кадра обрезаны.':'Кадр целиком, по бокам могут быть полосы.') }; applyFill();
+var nudT; addEventListener('resize',function(){ clearTimeout(nudT); nudT=setTimeout(function(){ var f=$('ytf'); if(!f) return; f.style.width='calc(100% - 2px)'; setTimeout(function(){ f.style.width='' },150) },500) }); // после поворота плеер заново меряет экран
+setInterval(function(){ var c=false; try{ var t=st.kind==='yt'&&ytReady&&yt.getOption&&yt.getOption('captions','track'); c=!!(t&&t.languageCode) }catch(e){} $('player').classList.toggle('cc',c) },1000); // с субтитрами низ кадра не режем
 function mini(on){ var P=$('player'); P.classList.toggle('mini',on); if(!on) P.style.left=P.style.top=P.style.right='' }
+function toSafari(){ // у иконки на экране «Домой» iOS не даёт окно поверх приложений, поэтому переходим в Safari тем же участником
+  var u=LINK+'#me='+[UID,OWN?1:0,encodeURIComponent(me)].join('.');
+  ended('Кинозал открыт в Safari. Нажми там «Войти в зал», включи фильм и ещё раз нажми значок окошка.');
+  var b=el('button','main','Вернуться сюда',function(){ location.reload() }); $('end').appendChild(b);
+  location.href=u.replace(/^https:/,'x-safari-https:');
+}
 $('pip').onclick=function(){
   if(!st.kind) return note('Сначала выбери фильм.');
   function inner(){ if(document.fullscreenElement) document.exitFullscreen(); setFull(false); mini(true) }
+  if(IOS&&navigator.standalone) return toSafari();
+  if(emb()&&TOUCH){ if(document.fullscreenElement) document.exitFullscreen(); setFull(false);
+    if(st.kind==='vk') return note('Открой полный экран кнопкой в самом плеере ВК, потом сверни браузер.');
+    if(ytNat===st.id){ ytNat=''; ytId=''; return render() }
+    ytNat=st.id; ytId=''; render(); note(IOS?'Нажми ▶ на видео. Откроется плеер iPhone: нажми в нём значок двух окошек или просто сверни Safari.':'Нажми ▶, потом ⛶ в углу видео и сверни браузер.',0,12000); return }
   if(emb()) return inner();
   if(document.pictureInPictureElement) return document.exitPictureInPicture();
   if(v.webkitSetPresentationMode&&v.webkitPresentationMode==='picture-in-picture') return v.webkitSetPresentationMode('inline');
   if(v.requestPictureInPicture&&document.pictureInPictureEnabled) v.requestPictureInPicture().then(function(){ if(document.fullscreenElement) document.exitFullscreen(); setFull(false) }).catch(inner);
-  else if(!navigator.standalone&&v.webkitSupportsPresentationMode&&v.webkitSupportsPresentationMode('picture-in-picture')) v.webkitSetPresentationMode('picture-in-picture');
+  else if(v.webkitSupportsPresentationMode&&v.webkitSupportsPresentationMode('picture-in-picture')) v.webkitSetPresentationMode('picture-in-picture');
   else inner();
 };
-(function(){ var P=$('player'), s=null; // мини-окно: тащить пальцем, нажать, чтобы вернуть
-  $('tap').onpointerdown=function(e){ if(!P.classList.contains('mini')) return; var b=P.getBoundingClientRect(); s={x:e.clientX,y:e.clientY,l:b.left,t:b.top,w:b.width,h:b.height,m:false}; try{ this.setPointerCapture(e.pointerId) }catch(x){} };
+(function(){ var P=$('player'), s=null, was=false; // мини-окно: тащить пальцем, нажать, чтобы вернуть
+  $('tap').onpointerdown=function(e){ was=P.classList.contains('idle'); if(!P.classList.contains('mini')) return; var b=P.getBoundingClientRect(); s={x:e.clientX,y:e.clientY,l:b.left,t:b.top,w:b.width,h:b.height,m:false}; try{ this.setPointerCapture(e.pointerId) }catch(x){} };
   $('tap').onpointermove=function(e){ if(!s) return; var x=e.clientX-s.x,y=e.clientY-s.y; if(Math.abs(x)+Math.abs(y)>8) s.m=true; if(!s.m) return;
     P.style.right='auto'; P.style.left=Math.max(4,Math.min(innerWidth-s.w-4,s.l+x))+'px'; P.style.top=Math.max(4,Math.min(innerHeight-s.h-4,s.t+y))+'px' };
   $('tap').onpointercancel=function(){ s=null };
-  $('tap').onclick=function(){ var moved=s&&s.m; s=null; if(P.classList.contains('mini')&&!moved) mini(false) };
+  $('tap').onclick=function(e){ var moved=s&&s.m; s=null; if(P.classList.contains('mini')){ if(!moved) mini(false); return }
+    if(e.pointerType==='mouse') $('play').click(); else if(!was){ clearTimeout(idleT); hush() } };
 })();
 function fmt(s){ s=Math.floor(s||0); var h=Math.floor(s/3600),m=Math.floor(s/60)%60; return (h?h+':'+('0'+m).slice(-2):m)+':'+('0'+s%60).slice(-2) }
 setInterval(function(){
